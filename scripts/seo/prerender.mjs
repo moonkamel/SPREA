@@ -6,7 +6,7 @@
 //
 // The observatory pages (one per department) come from
 // src/data/observatoire.json, exported monthly with the green value.
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -36,14 +36,9 @@ const period = p => (p && /^\d{4}T\d-\d{4}T\d$/.test(p) ? `${p.slice(0, 4)} à $
 const ORG = {
     '@type': 'Organization', '@id': `${SITE}/#org`, name: 'SPREA', url: SITE, logo: `${SITE}/favicon.svg`,
 };
-const SOFTWARE = {
-    '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'SPREA', applicationCategory: 'BusinessApplication',
-    operatingSystem: 'Web', url: SITE, publisher: ORG,
-    description: "Logiciel pour agents immobiliers : prospection des passoires thermiques, alertes nouveaux DPE, courriers avec QR code, simulateur de rénovation et avis de valeur avant / après travaux.",
-    offers: [
-        { '@type': 'Offer', name: 'Solo', price: '49', priceCurrency: 'EUR', category: 'subscription', description: 'Par mois, TTC, essai gratuit de 14 jours' },
-        { '@type': 'Offer', name: 'Agence', price: '59', priceCurrency: 'EUR', category: 'subscription', description: 'Par agent et par mois, TTC' },
-    ],
+const WEBSITE = {
+    '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE}/#website`, name: 'SPREA', url: SITE, inLanguage: 'fr-FR', publisher: ORG,
+    description: "Estimation immobilière gratuite en ligne, prix du m² de chaque commune et actualité du marché immobilier.",
 };
 const DATASET = (name, description, path, sales) => ({
     '@context': 'https://schema.org', '@type': 'Dataset', name, description, url: `${SITE}${path}`,
@@ -58,7 +53,7 @@ const BREADCRUMB = items => ({
     itemListElement: items.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${SITE}${path}` })),
 });
 
-const page = ({ path, title, description, body = '', jsonld = [], noindex = false }) => {
+const page = ({ path, title, description, body = '', jsonld = [], noindex = false, type = 'website', extraHead = [] }) => {
     const url = `${SITE}${path}`;
     const head = [
         `<title>${esc(title)}</title>`,
@@ -66,7 +61,7 @@ const page = ({ path, title, description, body = '', jsonld = [], noindex = fals
         `<link rel="canonical" href="${esc(url)}" />`,
         `<meta name="robots" content="${noindex ? 'noindex, nofollow' : 'index, follow'}" />`,
         '<meta property="og:site_name" content="SPREA" />',
-        '<meta property="og:type" content="website" />',
+        `<meta property="og:type" content="${type}" />`,
         '<meta property="og:locale" content="fr_FR" />',
         `<meta property="og:title" content="${esc(title)}" />`,
         description && `<meta property="og:description" content="${esc(description)}" />`,
@@ -75,6 +70,7 @@ const page = ({ path, title, description, body = '', jsonld = [], noindex = fals
         '<meta property="og:image:width" content="1200" />',
         '<meta property="og:image:height" content="630" />',
         '<meta name="twitter:card" content="summary_large_image" />',
+        ...extraHead,
         ...jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>`),
     ].filter(Boolean).join('\n    ');
     let html = template.replace(/<!--seo-->[\s\S]*<!--\/seo-->/, head);
@@ -88,55 +84,48 @@ const page = ({ path, title, description, body = '', jsonld = [], noindex = fals
     return path;
 };
 
-const nav = `<nav><a href="/">SPREA</a> · <a href="/demo">Visite guidée</a> · <a href="/tarifs">Tarifs</a> · <a href="/estimation">Estimation immobilière gratuite</a> · <a href="/prix-m2">Prix m² par commune</a> · <a href="/observatoire">Observatoire de la valeur verte</a></nav>`;
+const nav = `<nav><a href="/">Estimation immobilière gratuite</a> · <a href="/prix-m2">Prix m² par commune</a> · <a href="/actualites">Actualité immobilière</a> · <a href="/observatoire">Observatoire de la valeur verte</a></nav>`;
 const ul = items => `<ul>${items.map(i => `<li>${i}</li>`).join('')}</ul>`;
 
 // --- Pages ---
 
 const pages = [];
 
+// --- Articles (content/articles/*.json, written by scripts/content/articles.py) ---
+
+const CATEGORIES = JSON.parse(readFileSync(join(ROOT, 'content', 'categories.json'), 'utf8'));
+const catName = slugc => CATEGORIES.find(c => c.slug === slugc)?.name || 'Actualité';
+const ARTICLES_DIR = join(ROOT, 'content', 'articles');
+const articles = (existsSync(ARTICLES_DIR) ? readdirSync(ARTICLES_DIR).filter(f => f.endsWith('.json')) : [])
+    .map(f => JSON.parse(readFileSync(join(ARTICLES_DIR, f), 'utf8')))
+    .filter(a => a.slug && a.title && a.html && a.date)
+    .map(a => ({ ...a, updated: a.updated || a.date, category: catName(a.category_slug), faq: a.faq || [], sources: a.sources || [], city: a.city || null }))
+    .sort((a, b) => (b.date + b.slug).localeCompare(a.date + a.slug));
+const summary = a => ({ slug: a.slug, title: a.title, description: a.description, category: a.category, category_slug: a.category_slug, date: a.date });
+const dayFr = d => new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const articleLinks = list => ul(list.map(a => `<a href="/actualites/${a.slug}">${esc(a.title)}</a> (${dayFr(a.date)})`));
+
+// --- Home page: the estimator ---
+
+const TOP_CITIES = [['Paris', 'paris-75056'], ['Marseille', 'marseille-13055'], ['Toulouse', 'toulouse-31555'], ['Nice', 'nice-06088'],
+    ['Lyon', 'lyon-69123'], ['Nantes', 'nantes-44109'], ['Montpellier', 'montpellier-34172'], ['Bordeaux', 'bordeaux-33063'],
+    ['Lille', 'lille-59350'], ['Rennes', 'rennes-35238'], ['Toulon', 'toulon-83137'], ['Dijon', 'dijon-21231'],
+    ['Saint-Étienne', 'saint-etienne-42218'], ['Brest', 'brest-29019'], ['Grenoble', 'grenoble-38185'], ['Reims', 'reims-51454'],
+    ['Le Havre', 'le-havre-76351'], ['Angers', 'angers-49007'], ['Nîmes', 'nimes-30189'], ['Rouen', 'rouen-76540']];
+
 pages.push(page({
     path: '/',
-    title: "SPREA · La prospection immobilière des conseillers indépendants : le mandat avant les autres",
-    description: "Le cockpit de prospection des conseillers immobiliers indépendants : chaque matin les nouveaux DPE de votre secteur, les biens à fort potentiel chiffrés et classés, le courrier en un clic, la demande du nom du propriétaire et l'avis de valeur avant / après travaux.",
-    jsonld: [SOFTWARE],
-    body: `${nav}
-<p>Pour les conseillers immobiliers indépendants</p>
-<h1>Le prochain mandat de votre secteur, repérez-le avant les autres.</h1>
-<p>Pas de vitrine, pas de fichier d'agence, pas de standard qui sonne : votre prospection, c'est vous. SPREA vous signale chaque matin les logements qui viennent de recevoir un DPE, prépare votre courrier et vous arme de chiffres pour le rendez-vous.</p>
-<h2>Une journée avec SPREA</h2>
-${ul([
-        '<strong>7 h 30 · Les DPE de la veille</strong> : dans vos communes, les logements qui viennent de recevoir un DPE. Un DPE précède souvent une vente ou une mise en location.',
-        '<strong>8 h 15 · Votre secteur, passoire par passoire</strong> : toutes les adresses classées E, F ou G sur une carte, triées par potentiel.',
-        '<strong>9 h 00 · Un courrier à votre nom</strong> : prêt à imprimer, avec un QR code vers la rénovation du logement.',
-        "<strong>14 h 00 · L'avis de valeur qui fait signer</strong> : travaux, aides, reste à charge et valeur avant / après rénovation, appuyée sur les ventes DVF du quartier.",
-        '<strong>17 h 30 · Le bien F qui ne partait pas</strong> : un dossier acheteur à vos couleurs en deux minutes.',
-    ])}
-<h2>Pensé pour les indépendants</h2>
-${ul([
-        '<strong>Pas de vitrine ?</strong> Chaque nouveau DPE est une porte à laquelle frapper.',
-        "<strong>Seul face aux agences du coin</strong> : DPE de l'ADEME, ventes DVF de la DGFiP, barèmes d'aides en vigueur.",
-        '<strong>Votre temps, c\'est votre chiffre</strong> : du DPE au courrier en un clic, du rendez-vous au dossier chiffré en deux minutes.',
-        "<strong>Un outil à votre taille</strong> : 49 € TTC par mois en Solo, 14 jours d'essai gratuit. Un seul mandat signé rembourse des années d'abonnement.",
-    ])}
-<p>${int(obs.total_sales)} ventes rapprochées de leur DPE pour mesurer la valeur verte.</p>
-<p><a href="/demo">Faire la visite guidée</a> · <a href="/tarifs">Voir les tarifs</a></p>`,
-}));
-
-// Public estimator: the long tail of "estimation (maison|immobilière) gratuite / en ligne / sans inscription"
-pages.push(page({
-    path: '/estimation',
-    title: 'Estimation immobilière gratuite en ligne, immédiate et sans inscription | SPREA',
+    title: 'Estimation immobilière gratuite en ligne : prix de votre maison ou appartement | SPREA',
     description: "Estimez gratuitement votre maison ou votre appartement en 30 secondes : prix calculé sur les ventes réelles autour de chez vous (DVF), ajusté de l'étiquette énergie. Sans inscription.",
     jsonld: [
+        WEBSITE,
         {
             '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Estimation immobilière gratuite SPREA',
-            url: `${SITE}/estimation`, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', publisher: ORG,
+            url: `${SITE}/`, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', publisher: ORG,
             offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
             description: "Estimation en ligne d'une maison ou d'un appartement à partir des ventes DVF comparables et de l'étiquette énergie.",
         },
         { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
-        BREADCRUMB([['SPREA', '/'], ['Estimation immobilière', '/estimation']]),
     ],
     body: `${nav}
 <h1>Estimation immobilière gratuite : combien vaut votre bien ?</h1>
@@ -149,105 +138,10 @@ ${ul([
     ])}
 <h2>Questions fréquentes</h2>
 ${faq.map(f => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('\n')}
-<p><a href="/estimation">Estimer mon bien gratuitement</a></p>`,
-}));
-
-// Building firms: « trouver des chantiers » (about 1 000 searches a month in France)
-const chantiersFaq = [
-    { q: 'Comment trouver des chantiers quand on est artisan du bâtiment ?', a: "SPREA repère les propriétaires qui vont devoir rénover, à cause de la loi Climat et Résilience, et vous donne le dossier chiffré pour les contacter avant toute mise en concurrence." },
-    { q: 'Comment repérez-vous ces chantiers ?', a: "Grâce à notre moteur d'analyse du parc immobilier, développé avec une expertise technique du bâtiment : il isole les biens où des travaux deviennent inévitables." },
-    { q: 'Les dossiers sont-ils exclusifs ?', a: "Avec le Pack Découverte et la Zone exclusive, un dossier acheté n'est proposé à aucune autre entreprise." },
-];
-pages.push(page({
-    path: '/trouver-des-chantiers',
-    title: 'Trouver des chantiers de rénovation énergétique : dossiers exclusifs pour artisans RGE | SPREA',
-    description: "Des chantiers de rénovation repérés avant vos concurrents, près de votre entreprise, avec le dossier chiffré et le contact du maître d'ouvrage. 1 dossier d'essai gratuit, Pack Découverte 99 € HT.",
-    jsonld: [
-        { '@context': 'https://schema.org', '@type': 'Service', name: 'Dossiers chantier SPREA', provider: ORG, areaServed: 'France',
-          offers: [{ '@type': 'Offer', name: 'Pack Découverte', price: '99', priceCurrency: 'EUR' }, { '@type': 'Offer', name: 'Zone exclusive', price: '349', priceCurrency: 'EUR' }] },
-        { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: chantiersFaq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
-        BREADCRUMB([['SPREA', '/'], ['Trouver des chantiers', '/trouver-des-chantiers']]),
-    ],
-    body: `${nav}
-<h1>Trouver des chantiers de rénovation énergétique avant vos concurrents</h1>
-<p>Des propriétaires qui vont devoir rénover, près de votre entreprise, repérés par notre moteur d'analyse. Pour chacun, un dossier chantier chiffré et le contact du maître d'ouvrage : pas une demande de devis revendue à plusieurs entreprises.</p>
-<h2>Comment ça marche</h2>
-${ul([
-        "<strong>Nous repérons le chantier</strong> : notre moteur d'analyse isole, autour de votre entreprise, les biens où la rénovation devient inévitable.",
-        "<strong>Nous préparons le dossier</strong> : postes de travaux et corps d'état, situation réglementaire du bien, maître d'ouvrage.",
-        "<strong>Vous prenez contact</strong> : un seul décideur, pas de syndic ni d'assemblée générale.",
-    ])}
-<h2>Offres</h2>
-${ul(["Dossier d'essai : gratuit", 'Pack Découverte : 99 € HT, 3 dossiers exclusifs', 'Zone exclusive : 349 € HT par mois, tous les chantiers de votre zone'])}
-<h2>Questions fréquentes</h2>
-${chantiersFaq.map(f => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('\n')}
-<p><a href="/trouver-des-chantiers">Recevoir un dossier gratuit</a></p>`,
-}));
-
-pages.push(page({
-    path: '/demo',
-    title: "Visite guidée de SPREA : prospection DPE, signaux de vente des SCI, PV d'AG lus par l'IA",
-    description: "Prospection des passoires thermiques, immeubles entiers détenus par des SCI et signaux de vente au BODACC, biens à fort potentiel et dossier acheteur, PV d'AG lus par l'IA, alertes nouveaux DPE, courriers avec QR code, simulateur de rénovation, avis de valeur : la journée d'un agent avec SPREA, écran par écran.",
-    jsonld: [SOFTWARE, BREADCRUMB([['SPREA', '/'], ['Visite guidée', '/demo']])],
-    body: `${nav}
-<h1>Une journée avec SPREA</h1>
-<p>De la publication d'un DPE au rendez-vous chez le propriétaire : comment SPREA fait gagner des mandats aux agents immobiliers.</p>
-<h2>8 h 00 · Les DPE publiés la veille dans vos secteurs</h2>
-<p>Un DPE est obligatoire avant de vendre ou de louer : quand un propriétaire en fait réaliser un, il prépare presque toujours un projet. Jusqu'à 10 zones, filtres par étiquette, récapitulatif par email chaque matin.</p>
-<h2>8 h 15 · Toutes les passoires de votre secteur sur une carte</h2>
-<p>Les adresses classées E, F ou G, logement par logement, avec export CSV pour votre CRM.</p>
-<h2>8 h 20 · Les biens à fort potentiel et leur suivi</h2>
-<p>Les DPE récents du secteur classés par potentiel de revalorisation, fraîcheur du DPE et valeur ; le suivi de chaque adresse partagé dans l'agence ; un dossier propriétaire pour le premier rendez-vous.</p>
-<h2>8 h 30 · Un courrier qui donne envie de vous rappeler</h2>
-<p>Un courrier prêt à imprimer et un QR code unique : le propriétaire découvre ce qu'une rénovation changerait pour son logement, au nom de votre agence, et vous laisse ses coordonnées.</p>
-<h2>Les propriétaires intéressés arrivent chez vous</h2>
-<p>Nom, téléphone, email et message, avec l'adresse et le DPE du logement, et le consentement horodaté.</p>
-<h2>11 h · Les immeubles entiers détenus par une SCI</h2>
-<p>Tous les immeubles de 3 logements ou plus détenus en entier par une SCI ou une société privée, hors copropriétés et bailleurs sociaux, avec leur DPE, leur dernière vente, le siège et les gérants de la société propriétaire.</p>
-<h2>11 h 15 · Le dossier de cession</h2>
-<p>Logements interdits à la location, gel des loyers, travaux à prévoir, valeur lot par lot et en bloc, audit obligatoire à la vente : un dossier PDF à vos couleurs pour convaincre le propriétaire de vendre.</p>
-<h2>14 h · Le simulateur : travaux, aides, reste à charge</h2>
-<p>Travaux recommandés selon le DPE, nouvelle étiquette, MaPrimeRénov', CEE et éco-PTZ selon les barèmes en vigueur, deux scénarios à comparer.</p>
-<h2>14 h 10 · La fiche immeuble des copropriétés</h2>
-<p>Registre national des copropriétés, DPE collectif, plan pluriannuel de travaux : les gros travaux à venir et la quote-part de l'appartement, avant et après aides.</p>
-<h2>14 h 20 · Les artisans RGE les plus proches</h2>
-<p>Pour chaque travail retenu, les entreprises qualifiées RGE les plus proches d'après l'annuaire de l'ADEME, reprises dans le rapport.</p>
-<h2>15 h · Le dossier acheteur d'une passoire sous mandat</h2>
-<p>Depuis le simulateur, le projet chiffré à remettre aux acquéreurs : programme de travaux, aides, valeur après rénovation étayée par les ventes DVF comparables, loyer et rendement, à partir du prix du mandat.</p>
-<h2>L'avis de valeur avant / après travaux</h2>
-<p>Ventes DVF comparables autour du bien, écart de prix par classe DPE mesuré sur ${int(obs.total_sales)} ventes, ajustement du conseiller, PDF à votre nom.</p>
-<h2>Un rapport complet pour le client</h2>
-<p>Synthèse, analyse rédigée, plan de travaux et de financement, valeur verte et calendrier de la loi Climat, fiche immeuble et artisans RGE.</p>
-<h2>Toute l'agence sur le même outil</h2>
-<p>Une place par agent, invitations par lien, contacts et alertes partagés dans l'agence, console réseau.</p>
-<p><a href="/tarifs">Essayer 14 jours gratuitement, puis 49 € TTC / mois</a></p>`,
-}));
-
-const FAQ = [
-    ["Puis-je voir SPREA avant de m'abonner ?", "Oui : la visite guidée présente chaque outil en images (simulateur, carte de prospection, alertes, avis de valeur, immeubles de SCI et signaux de vente, biens à fort potentiel, dossier acheteur, PV d'AG lus par l'IA). Pour une présentation en direct, écrivez-nous."],
-    ["Y a-t-il un engagement ?", "Oui, 12 mois pour toutes les formules. En paiement mensuel, l'abonnement est payé chaque mois pendant au moins 12 mois ; en annuel, les 12 mois sont payés d'avance. À l'issue de l'engagement, l'abonnement est résiliable à tout moment depuis « Mon compte »."],
-    ['Les prix sont-ils TTC ?', "Oui, tous les prix affichés incluent la TVA à 20 %. La facture détaille le montant hors taxes et la TVA, avec votre raison sociale et votre numéro de TVA."],
-    ['Comment équiper toute mon agence ?', "Avec la formule Agence, vous payez par agent (2 agents minimum) et invitez vos agents par email depuis la page Équipe. Vous ajoutez des agents à tout moment, au prorata ; le nombre d'agents peut être réduit à la fin de l'engagement."],
-    ["D'où viennent les données ?", "Des bases publiques officielles : DPE de l'ADEME, ventes immobilières DVF de la DGFiP, Base Adresse Nationale."],
-];
-pages.push(page({
-    path: '/tarifs',
-    title: 'Tarifs SPREA : dès 49 € TTC par mois pour les agents immobiliers',
-    description: "Solo 49 € TTC / mois, essai gratuit de 14 jours, Agence 39 € TTC par agent, Réseau sur devis. Tous les outils inclus : prospection DPE, immeubles de rapport, alertes, avis de valeur, rapports.",
-    jsonld: [SOFTWARE, {
-        '@context': 'https://schema.org', '@type': 'FAQPage',
-        mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
-    }],
-    body: `${nav}
-<h1>Tarifs SPREA</h1>
-${ul([
-        "<strong>Solo</strong> : 49 € TTC par mois ou 490 € TTC par an, pour un agent ou un mandataire indépendant, après 14 jours d'essai gratuit ; prix fondateur de 39 € par mois pour les 50 premiers abonnés.",
-        "<strong>Agence</strong> : 39 € TTC par agent et par mois, à partir de 2 agents, contacts et alertes partagés dans l'agence.",
-        '<strong>Réseau</strong> : sur devis, à partir de 25 € TTC par agent et par mois, console du siège.',
-    ])}
-<p>Tous les outils inclus dans chaque formule. Engagement de 12 mois, paiement mensuel ou annuel.</p>
-<h2>Questions fréquentes</h2>
-${FAQ.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}`,
+${articles.length ? `<h2>L'actualité immobilière</h2>${articleLinks(articles.slice(0, 6))}<p><a href="/actualites">Tous les articles</a></p>` : ''}
+<h2>Prix immobilier et estimation dans les grandes villes</h2>
+${ul(TOP_CITIES.map(([n, sl]) => `<a href="/prix-m2/${sl}">Prix m² ${esc(n)}</a>`))}
+<p><a href="/prix-m2">Toutes les communes de France</a></p>`,
 }));
 
 // Observatory
@@ -297,14 +191,16 @@ for (const [i, d] of deps.entries()) {
 <p>Écart de prix par rapport à un logement classé D, à emplacement, surface, époque de construction et date de vente comparables, mesuré sur ${int(totalSales(d))} ventes (${period(obs.period)}).</p>
 ${table([['Maisons', d.maisons], ['Appartements', d.appartements]])}
 ${poor != null ? `<p>${poor} % des maisons vendues ${esc(where)} étaient classées F ou G.</p>` : ''}
-<h2>Vous êtes agent immobilier ${esc(where)} ?</h2>
-<p>Avec SPREA, repérez les passoires thermiques de votre secteur, recevez les nouveaux DPE chaque matin et remettez à vos vendeurs un avis de valeur avant / après travaux. <a href="/demo">Faire la visite guidée</a>.</p>
+<h2>Combien vaut votre logement ${esc(where)} ?</h2>
+<p>L'estimation gratuite de SPREA part des ventes comparables autour de votre adresse et applique l'écart de prix mesuré pour votre étiquette énergie. <a href="/">Estimer mon bien gratuitement</a>.</p>
 <p>${prev ? `<a href="/observatoire/${slug(prev.name, prev.code)}">← ${esc(prev.name)}</a>` : ''} ${next ? `<a href="/observatoire/${slug(next.name, next.code)}">${esc(next.name)} →</a>` : ''}</p>`,
     }));
 }
 
 // --- Price per m2 of each commune (scripts/seo/city_prices.py) ---
 
+const cityArticles = {};
+for (const a of articles) if (a.city?.insee) (cityArticles[a.city.insee] ||= []).push(a);
 const prixIndex = JSON.parse(readFileSync(join(ROOT, 'src', 'data', 'prix_index.json'), 'utf8'));
 const euro = n => `${int(Math.round(n))} €`;
 const thisYear = new Date().getFullYear();
@@ -345,11 +241,24 @@ ${Object.keys(byDep).sort().map(d => `<h2>${esc(prixIndex.deps[d] || d)} (${d})<
                 house && [`Combien coûte une maison à ${c.name} ?`, `Une maison type de ${house.surface} m² s'y vend autour de ${euro(house.price)}.`],
                 [`Comment estimer mon bien à ${c.name} ?`, `L'estimation gratuite de SPREA part des ventes comparables autour de votre adresse et tient compte de l'étiquette énergie, de l'état, de l'étage et des atouts du bien.`],
             ].filter(Boolean);
+            // Same text as estimateExample in src/pages/CityPrice.tsx
+            const main = apt || house;
+            const dpeK = data.dpe?.[apt ? 'appartement' : 'maison'];
+            let example = '';
+            if (main) {
+                const base = Math.round((main.m2 * main.surface) / 1000) * 1000;
+                example = `À ${c.name}, ${apt ? `un appartement de ${main.surface} m²` : `une maison de ${main.surface} m²`} classé D se vend autour de ${euro(base)} : ${main.surface} m² au prix médian de ${euro(main.m2)} le m².`;
+                if (dpeK && dpeK.F != null && dpeK.B != null) {
+                    const at = q => euro(Math.round((base * (1 + q / 100)) / 1000) * 1000);
+                    const sg = q => `${q > 0 ? '+' : ''}${q.toLocaleString('fr-FR')} %`;
+                    example += ` Classé F, le même bien vaudrait environ ${at(dpeK.F)} (${sg(dpeK.F)}) ; classé B, environ ${at(dpeK.B)} (${sg(dpeK.B)}), d'après l'écart de prix mesuré dans le département.`;
+                }
+            }
             const near = c.near.filter(x => data.names[x]).map(x => `<a href="/prix-m2/${data.names[x].slug}">Prix m² ${esc(data.names[x].name)}</a>`);
             const kids = (c.children || []).filter(x => data.names[x]).map(x => `<a href="/prix-m2/${data.names[x].slug}">Prix m² ${esc(data.names[x].name)}</a>`);
             pages.push(page({
                 path,
-                title: `Prix m² ${c.name} : prix immobilier au m² ${thisYear} (maisons, appartements) | SPREA`,
+                title: `Prix m² ${c.name} ${thisYear} : prix immobilier et estimation gratuite | SPREA`,
                 description: `Prix au m² à ${c.name} (${c.dep}) : ${head} le m², d'après ${int(c.sales)} ventes réelles (DVF ${period}). Évolution, prix par nombre de pièces et estimation gratuite.`,
                 jsonld: [
                     BREADCRUMB([['SPREA', '/'], ['Prix m² par commune', '/prix-m2'], ...(parent ? [[parent.name, `/prix-m2/${parent.slug}`]] : []), [c.name, path]]),
@@ -362,7 +271,9 @@ ${Object.keys(byDep).sort().map(d => `<h2>${esc(prixIndex.deps[d] || d)} (${d})<
 ${kindText(apt, 'Appartements')}${kindText(house, 'Maisons')}
 ${apt && Object.keys(apt.rooms).length ? `<h2>Prix d'un appartement selon le nombre de pièces</h2>${rooms(apt)}` : ''}
 ${house && Object.keys(house.rooms).length ? `<h2>Prix d'une maison selon le nombre de pièces</h2>${rooms(house)}` : ''}
-<p><a href="/estimation?commune=${encodeURIComponent(c.name)}">Estimer gratuitement mon bien à ${esc(c.name)}</a></p>
+${example ? `<h2>Estimation immobilière à ${esc(c.name)} : un exemple chiffré</h2><p>${esc(example)}</p>` : ''}
+<p><a href="/?commune=${encodeURIComponent(c.name)}&amp;insee=${c.code}">Estimer gratuitement mon bien à ${esc(c.name)}</a></p>
+${(cityArticles[c.code] || []).length ? `<h2>Actualité immobilière à ${esc(c.name)}</h2>${articleLinks(cityArticles[c.code].slice(0, 5))}` : ''}
 ${kids.length ? `<h2>Prix m² par arrondissement de ${esc(c.name)}</h2>${ul(kids)}` : ''}
 ${near.length ? `<h2>${parent ? `Autres arrondissements de ${esc(parent.name)}` : `Prix m² autour de ${esc(c.name)}`}</h2>${ul(near)}` : ''}
 <h2>Questions fréquentes</h2>
@@ -377,24 +288,106 @@ pages.push(page({ path: '/cgv', title: 'Conditions générales de vente · SPREA
 pages.push(page({ path: '/mentions-legales', title: 'Mentions légales · SPREA' }));
 pages.push(page({ path: '/confidentialite', title: 'Politique de confidentialité · SPREA' }));
 
+// --- Articles: list, categories, one page each, JSON for the app, RSS ---
+
+const ARTICLES_OUT = join(DIST, 'articles');
+mkdirSync(ARTICLES_OUT, { recursive: true });
+const usedCategories = CATEGORIES.filter(c => articles.some(a => a.category_slug === c.slug));
+writeFileSync(join(ARTICLES_OUT, 'index.json'), JSON.stringify({ categories: usedCategories, articles: articles.map(summary) }));
+const lastmod = {};
+const listBody = (h1, list) => `${nav}
+<h1>${esc(h1)}</h1>
+<p>Marché et prix ville par ville, crédit, fiscalité, DPE : des articles appuyés sur les ventes réelles (DVF) et les sources officielles, avec des exemples chiffrés.</p>
+<p>${usedCategories.map(c => `<a href="/actualites/categorie/${c.slug}">${esc(c.name)}</a>`).join(' · ')}</p>
+${articleLinks(list.slice(0, 200))}`;
+pages.push(page({
+    path: '/actualites',
+    title: 'Actualité immobilière : marché, prix, fiscalité, crédit | SPREA',
+    description: "L'actualité de l'immobilier chaque jour : prix et marché par ville, taux de crédit, fiscalité, DPE et rénovation, avec des exemples chiffrés et les ventes réelles DVF.",
+    jsonld: [BREADCRUMB([['SPREA', '/'], ['Actualités', '/actualites']])],
+    extraHead: [`<link rel="alternate" type="application/rss+xml" title="Actualité immobilière SPREA" href="${SITE}/actualites/rss.xml" />`],
+    body: listBody("L'immobilier, chaque jour, chiffres à l'appui", articles),
+}));
+if (articles.length) lastmod['/actualites'] = lastmod['/'] = articles[0].updated;
+for (const c of usedCategories) {
+    const list = articles.filter(a => a.category_slug === c.slug);
+    const path = `/actualites/categorie/${c.slug}`;
+    pages.push(page({
+        path,
+        title: `${c.name} : actualité immobilière | SPREA`,
+        description: `Tous les articles ${c.name.toLowerCase()} de SPREA : chiffres des ventes réelles, exemples chiffrés et sources officielles.`,
+        jsonld: [BREADCRUMB([['SPREA', '/'], ['Actualités', '/actualites'], [c.name, path]])],
+        body: listBody(c.name, list),
+    }));
+    lastmod[path] = list[0].updated;
+}
+for (const a of articles) {
+    const path = `/actualites/${a.slug}`;
+    // Related: same town first, then same category, most recent first
+    const related = [...articles.filter(o => o.slug !== a.slug && a.city && o.city?.insee === a.city.insee),
+        ...articles.filter(o => o.slug !== a.slug && o.category_slug === a.category_slug)]
+        .filter((o, i, all) => all.findIndex(x => x.slug === o.slug) === i).slice(0, 3);
+    const full = { ...summary(a), updated: a.updated, html: a.html, faq: a.faq, sources: a.sources, city: a.city, related: related.map(summary) };
+    writeFileSync(join(ARTICLES_OUT, `${a.slug}.json`), JSON.stringify(full));
+    const cta = a.city ? `/?commune=${encodeURIComponent(a.city.name)}&amp;insee=${a.city.insee}` : '/';
+    pages.push(page({
+        path,
+        type: 'article',
+        title: `${a.title} | SPREA`,
+        description: a.description,
+        extraHead: [`<meta property="article:published_time" content="${a.date}" />`, `<meta property="article:modified_time" content="${a.updated}" />`, `<meta property="article:section" content="${esc(a.category)}" />`],
+        jsonld: [
+            {
+                '@context': 'https://schema.org', '@type': a.category_slug === 'actualite' ? 'NewsArticle' : 'Article',
+                headline: a.title, description: a.description, datePublished: a.date, dateModified: a.updated, inLanguage: 'fr-FR',
+                mainEntityOfPage: `${SITE}${path}`, image: OG_IMAGE, author: ORG, publisher: ORG, articleSection: a.category,
+                ...(a.sources.length ? { citation: a.sources.map(x => x.url) } : {}),
+            },
+            BREADCRUMB([['SPREA', '/'], ['Actualités', '/actualites'], [a.category, `/actualites/categorie/${a.category_slug}`], [a.title, path]]),
+            ...(a.faq.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: a.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : []),
+        ],
+        body: `${nav}
+<p><a href="/actualites">Actualités</a> › <a href="/actualites/categorie/${a.category_slug}">${esc(a.category)}</a></p>
+<h1>${esc(a.title)}</h1>
+<p>Publié le ${dayFr(a.date)} · Rédaction SPREA</p>
+<p>${esc(a.description)}</p>
+${a.html}
+<p><a href="${cta}">Estimer gratuitement mon bien${a.city ? ` à ${esc(a.city.name)}` : ''}</a></p>
+${a.faq.length ? `<h2>Questions fréquentes</h2>${a.faq.map(f => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('\n')}` : ''}
+${a.sources.length ? `<h2>Sources</h2>${ul(a.sources.map(x => `<a href="${esc(x.url)}" rel="nofollow">${esc(x.title)}</a>`))}` : ''}
+${a.city ? `<p><a href="/prix-m2/${a.city.slug}">Prix du m² à ${esc(a.city.name)}</a></p>` : ''}
+${related.length ? `<h2>À lire aussi</h2>${articleLinks(related)}` : ''}`,
+    }));
+    lastmod[path] = a.updated;
+}
+const rssDate = d => new Date(`${d}T06:00:00Z`).toUTCString();
+mkdirSync(join(DIST, 'actualites'), { recursive: true });
+writeFileSync(join(DIST, 'actualites', 'rss.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>Actualité immobilière · SPREA</title>
+<link>${SITE}/actualites</link>
+<atom:link href="${SITE}/actualites/rss.xml" rel="self" type="application/rss+xml" />
+<description>Marché, prix par ville, crédit, fiscalité, DPE : l'actualité immobilière chiffrée.</description>
+<language>fr-FR</language>
+${articles.slice(0, 50).map(a => `<item><title>${esc(a.title)}</title><link>${SITE}/actualites/${a.slug}</link><guid>${SITE}/actualites/${a.slug}</guid><pubDate>${rssDate(a.date)}</pubDate><category>${esc(a.category)}</category><description>${esc(a.description)}</description></item>`).join('\n')}
+</channel>
+</rss>
+`);
+
 // --- Sitemap and robots ---
 
-const priority = p => (p === '/' ? '1.0' : ['/demo', '/tarifs', '/observatoire'].includes(p) ? '0.9' : p.startsWith('/observatoire/') ? '0.7' : p === '/estimation' || p === '/prix-m2' ? '0.9' : p.startsWith('/prix-m2/') ? '0.6' : '0.3');
+const priority = p => (p === '/' ? '1.0' : ['/observatoire', '/prix-m2', '/actualites'].includes(p) ? '0.9' : p.startsWith('/actualites/') ? '0.7' : p.startsWith('/observatoire/') ? '0.7' : p.startsWith('/prix-m2/') ? '0.6' : '0.3');
 writeFileSync(join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${pages.map(p => `  <url><loc>${SITE}${p}</loc><lastmod>${obs.updated}</lastmod><priority>${priority(p)}</priority></url>`).join('\n')}
+${pages.map(p => `  <url><loc>${SITE}${p}</loc><lastmod>${lastmod[p] || obs.updated}</lastmod><priority>${priority(p)}</priority></url>`).join('\n')}
 </urlset>
 `);
 writeFileSync(join(DIST, 'robots.txt'), `User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /l/
-Disallow: /rejoindre
-Disallow: /equipe
-Disallow: /contacts
 Disallow: /admin
-Disallow: /alertes
-Disallow: /prospection
 
 Sitemap: ${SITE}/sitemap.xml
 `);

@@ -1,0 +1,50 @@
+{
+ "slug": "logements-g-f-e-le-calendrier-des-interdictions-de-louer-selon-le-dpe",
+ "title": "Logements G, F, E : le calendrier des interdictions de louer selon le DPE",
+ "description": "G interdits depuis 2025, F en 2028, E en 2034 : le calendrier des interdictions de louer, le gel des loyers, l'effet du nouveau DPE 2026 et ce que risque le bailleur.",
+ "category_slug": "dpe-renovation",
+ "date": "2026-12-19",
+ "updated": "2026-12-19",
+ "html": "<p>Depuis le 1er janvier 2025, un logement classé G au diagnostic de performance énergétique (DPE) ne peut plus être proposé à la location en France métropolitaine. Les logements classés F suivront le 1er janvier 2028, puis les logements E en 2034. Ce calendrier, fixé par la loi Climat et résilience de 2021, s'accompagne d'un gel des loyers des passoires thermiques et vient d'être adouci par la réforme du calcul du DPE entrée en vigueur en 2026.</p>\n<h2>Le calendrier en métropole</h2>\n<p>Un logement trop énergivore n'est plus considéré comme « décent » au sens de la loi : le propriétaire ne peut plus le mettre en location.</p>\n<table>\n<thead>\n<tr>\n<th>Classe DPE</th>\n<th>Interdiction de louer à partir du</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>G</td>\n<td>1er janvier 2025 (et dès 2023 pour les logements G les plus énergivores)</td>\n</tr>\n<tr>\n<td>F</td>\n<td>1er janvier 2028</td>\n</tr>\n<tr>\n<td>E</td>\n<td>1er janvier 2034</td>\n</tr>\n</tbody>\n</table>\n<p>En 2026, un logement loué doit donc être classé au moins F. Les classes A à D ne sont pas concernées.</p>\n<h2>Outre-mer : un calendrier décalé</h2>\n<p>En Guadeloupe, en Martinique, en Guyane, à La Réunion et à Mayotte, les échéances sont plus tardives : interdiction des logements G à partir du <strong>1er janvier 2028</strong>, des logements F à partir du <strong>1er janvier 2031</strong>.</p>\n<h2>Le gel des loyers des logements F et G</h2>\n<p>Depuis le <strong>24 août 2022</strong>, le loyer d'un logement classé F ou G ne peut plus augmenter :</p>\n<ul>\n<li>pas de révision annuelle selon l'indice de référence des loyers ;</li>\n<li>pas de hausse lors d'un changement de locataire ;</li>\n<li>pas de réévaluation au renouvellement du bail.</li>\n</ul>\n<p><strong>Exemple chiffré.</strong> Exemple fictif : un deux-pièces classé F est loué 700 € par mois depuis 2022. Avec une indexation hypothétique de 3 % par an, son loyer aurait pu atteindre environ 788 € en 2026. Le gel représente un manque à gagner de 88 € par mois, plus de 1 000 € par an, qui s'ajoute à la perspective de ne plus pouvoir relouer en 2028.</p>\n<h2>Le nouveau DPE 2026 : des logements sortis de la liste</h2>\n<p>Au 1er janvier 2026, le coefficient qui convertit la consommation d'électricité en énergie primaire dans le calcul du DPE est passé de <strong>2,3 à 1,9</strong>. Pour un logement chauffé à l'électricité, la consommation retenue baisse mécaniquement, et la classe peut s'améliorer d'un ou deux crans sans aucun travaux.</p>\n<p>Selon les estimations du gouvernement, environ 850 000 logements sont ainsi sortis du statut de passoire thermique. Les DPE réalisés depuis le 1er janvier 2026 intègrent automatiquement le nouveau coefficient. Pour un DPE plus ancien, l'ADEME permet d'obtenir gratuitement une attestation de mise à jour sur son observatoire DPE-Audit.</p>\n<p><strong>À faire si votre logement est chauffé à l'électricité et classé F ou G</strong> : vérifiez votre classe avec le nouveau coefficient avant d'engager des travaux ou de vendre.</p>\n<h2>Bail en cours, renouvellement : ce qui s'applique</h2>\n<p>L'interdiction vise la mise en location : un nouveau bail ne peut pas être signé pour un logement qui ne respecte pas le niveau minimal. Pour un bail en cours, le locataire peut demander au propriétaire la mise en conformité et, faute d'accord, saisir la commission départementale de conciliation puis le juge, qui peut ordonner des travaux ou réduire le loyer. L'application au renouvellement ou à la reconduction tacite du bail fait l'objet de lectures différentes : faites vérifier votre situation par l'ADIL de votre département ou un professionnel du droit.</p>\n<h2>Rénover, vendre ou louer autrement</h2>\n<p>Un propriétaire de passoire thermique a trois options :</p>\n<ol>\n<li><strong>Rénover</strong> : isolation, changement de chauffage, ventilation. Un audit énergétique chiffre les travaux pour gagner une ou deux classes, et des aides comme MaPrimeRénov' peuvent en financer une partie.</li>\n<li><strong>Vendre</strong> : un logement F ou G se vend moins cher qu'un logement D comparable. L'écart dépend fortement du territoire : il est faible à Paris, nettement plus marqué dans les départements où le parc est ancien. Consultez l'<a href=\"/observatoire\">observatoire de la valeur verte</a> pour connaître l'écart dans votre département.</li>\n<li><strong>Changer d'usage</strong> : la location saisonnière et la résidence secondaire obéissent à d'autres règles, qui se durcissent aussi.</li>\n</ol>\n<p>Avant de choisir, connaître la valeur actuelle du logement aide à comparer le coût des travaux avec la décote à la vente : notre <a href=\"/\">estimation immobilière gratuite</a> tient compte de la classe DPE.</p>",
+ "faq": [
+  {
+   "q": "Peut-on encore louer un logement classé F en 2026 ?",
+   "a": "Oui, en France métropolitaine, un logement classé F peut être loué jusqu'au 31 décembre 2027. À partir du 1er janvier 2028, il ne sera plus considéré comme décent."
+  },
+  {
+   "q": "Peut-on augmenter le loyer d'un logement F ou G ?",
+   "a": "Non. Depuis le 24 août 2022, le loyer d'un logement classé F ou G ne peut pas être augmenté, ni à la relocation, ni au renouvellement, ni par l'indexation annuelle."
+  },
+  {
+   "q": "Mon DPE réalisé avant 2026 est-il encore valable ?",
+   "a": "Oui, mais pour un logement chauffé à l'électricité, un DPE mis à jour avec le coefficient applicable depuis le 1er janvier 2026 peut afficher une meilleure classe. L'ADEME propose une attestation de mise à jour gratuite."
+  },
+  {
+   "q": "Le calendrier est-il le même outre-mer ?",
+   "a": "Non. En Guadeloupe, Martinique, Guyane, à La Réunion et à Mayotte, l'interdiction vise les logements G à partir de 2028 et les logements F à partir de 2031."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Ministère de l'Économie : un nouveau DPE au 1er janvier 2026 pour favoriser le chauffage électrique",
+   "url": "https://www.economie.gouv.fr/actualites/un-nouveau-dpe-au-1er-janvier-2026-pour-favoriser-le-chauffage-electrique"
+  },
+  {
+   "title": "INC : 1er janvier 2026, abaissement du coefficient de conversion de l'électricité des DPE",
+   "url": "https://www.inc-conso.fr/content/1er-janvier-2026-abaissement-du-coefficient-de-conversion-de-lelectricite-des-dpe"
+  },
+  {
+   "title": "Selectra : DPE et location en 2026, classe minimale et interdictions",
+   "url": "https://climate.selectra.com/fr/renovation-energetique/dpe/location"
+  }
+ ],
+ "city": null,
+ "kind": "guide",
+ "topic_key": "guide:calendrier-interdiction-location",
+ "keywords": [
+  "interdiction location dpe",
+  "dpe f 2028",
+  "passoire thermique location",
+  "calendrier dpe location"
+ ]
+}
