@@ -39,6 +39,19 @@ function change(f: Figure): { pct: number; from: string; to: string } | null {
     return { pct: Math.round(((b - a) / a) * 1000) / 10, from: ys[0], to: ys[ys.length - 1] };
 }
 
+// Typical home of the commune at the median price, and the same home in F and in B
+// (premium measured in the department). Same text in the prerendered page.
+function estimateExample(city: string, kind: 'appartement' | 'maison', f: Figure, dpe?: Record<string, number> | null) {
+    const base = Math.round((f.m2 * f.surface) / 1000) * 1000;
+    const what = kind === 'appartement' ? `un appartement de ${f.surface} m²` : `une maison de ${f.surface} m²`;
+    let text = `À ${city}, ${what} classé D se vend autour de ${euro(base)} : ${f.surface} m² au prix médian de ${euro(f.m2)} le m².`;
+    if (dpe && dpe.F != null && dpe.B != null) {
+        const at = (p: number) => euro(Math.round((base * (1 + p / 100)) / 1000) * 1000);
+        text += ` Classé F, le même bien vaudrait environ ${at(dpe.F)} (${dpe.F > 0 ? '+' : ''}${dpe.F.toLocaleString('fr-FR')} %) ; classé B, environ ${at(dpe.B)} (${dpe.B > 0 ? '+' : ''}${dpe.B.toLocaleString('fr-FR')} %), d'après l'écart de prix mesuré dans le département.`;
+    }
+    return text;
+}
+
 export default function CityPricePage({ slug }: { slug: string }) {
     const insee = slug.split('-').pop()?.toUpperCase() || '';
     const [data, setData] = useState<DepFile | null>(null);
@@ -53,7 +66,7 @@ export default function CityPricePage({ slug }: { slug: string }) {
     const main = apt || house;
     const period = data ? `${data.years[1] ?? data.years[0]}-${data.years[0]}` : '';
     useSeo({
-        title: c ? `Prix m² ${c.name} : prix immobilier au m² ${new Date().getFullYear()} (maisons, appartements) | SPREA` : 'Prix m² | SPREA',
+        title: c ? `Prix m² ${c.name} ${new Date().getFullYear()} : prix immobilier et estimation gratuite | SPREA` : 'Prix m² | SPREA',
         description: c && main ? `Prix au m² à ${c.name} (${c.dep}) : ${apt ? `appartements ${euro(apt.m2)}` : ''}${apt && house ? ', ' : ''}${house ? `maisons ${euro(house.m2)}` : ''} le m², d'après ${c.sales} ventes réelles (DVF ${period}). Évolution, prix par nombre de pièces et estimation gratuite.` : undefined,
         path: c ? `/prix-m2/${c.slug}` : undefined,
     });
@@ -102,7 +115,7 @@ export default function CityPricePage({ slug }: { slug: string }) {
                         </div>
                         <div className="mt-6 flex flex-col sm:flex-row sm:items-center gap-4 rounded-3xl border border-brass/30 bg-gradient-to-r from-brass/[0.10] to-transparent p-5">
                             <p className="flex-1 text-ink">Combien vaut votre bien à {c.name}&nbsp;? <span className="text-muted">Estimation gratuite et immédiate, calculée sur les ventes de votre rue.</span></p>
-                            <GlowButton onClick={() => navigate(`/estimation?commune=${encodeURIComponent(c.name)}&insee=${insee}`)}>Estimer mon bien <ArrowRight size={16} /></GlowButton>
+                            <GlowButton onClick={() => navigate(`/?commune=${encodeURIComponent(c.name)}&insee=${insee}`)}>Estimer mon bien <ArrowRight size={16} /></GlowButton>
                         </div>
                     </div>
                 </section>
@@ -133,6 +146,17 @@ export default function CityPricePage({ slug }: { slug: string }) {
                             </div>
                         </Reveal>
                     ) : null}
+                    {main && (
+                        <Reveal>
+                            <div className="rounded-3xl border border-brass/25 bg-panel/60 p-5 sm:p-6">
+                                <h2 className="text-xl text-ink">Estimation immobilière à {c.name} : un exemple chiffré</h2>
+                                <p className="mt-3 text-[15px] text-ink-soft leading-relaxed">{estimateExample(c.name, apt ? 'appartement' : 'maison', main, dpe)}</p>
+                                <p className="mt-3 text-sm text-muted">Ce calcul ne tient compte ni de la rue, ni de l'état, ni de l'étage : l'estimation en ligne part des ventes comparables autour de votre adresse.</p>
+                                <button type="button" onClick={() => navigate(`/?commune=${encodeURIComponent(c.name)}&insee=${insee}`)}
+                                    className="mt-4 inline-flex items-center gap-2 text-sm text-brass-light hover:text-ink">Estimer mon bien à {c.name} <ArrowRight size={15} /></button>
+                            </div>
+                        </Reveal>
+                    )}
                     {dpe && (
                         <Reveal>
                             <div className="rounded-3xl border border-white/10 bg-panel/60 p-5 sm:p-6">

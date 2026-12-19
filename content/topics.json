@@ -1,0 +1,338 @@
+[
+ {
+  "key": "plus-value-residence-secondaire",
+  "category": "fiscalite",
+  "title": "Plus-value immobilière sur une résidence secondaire : calcul et abattements",
+  "query": "calcul plus value immobilière",
+  "points": "prix d'acquisition majoré (frais, travaux forfait 15 %), abattements pour durée de détention impôt et prélèvements sociaux, surtaxe, exonérations"
+ },
+ {
+  "key": "plus-value-residence-principale",
+  "category": "fiscalite",
+  "title": "Vendre sa résidence principale : l'exonération de plus-value et ses pièges",
+  "query": "plus value résidence principale",
+  "points": "conditions de l'exonération, délai de vente, logement vide ou loué, ex-conjoint, cas des dépendances"
+ },
+ {
+  "key": "frais-de-notaire",
+  "category": "fiscalite",
+  "title": "Frais de notaire : combien coûtent-ils vraiment en ancien et en neuf ?",
+  "query": "calcul frais de notaire",
+  "points": "droits de mutation par département, émoluments, débours, ancien vs neuf, frais sur le mobilier"
+ },
+ {
+  "key": "droits-de-mutation-departements",
+  "category": "fiscalite",
+  "title": "Droits de mutation : le taux de votre département et ce qu'il coûte à l'achat",
+  "query": "droits de mutation 2026",
+  "points": "taux par département, hausse autorisée, exonérations primo-accédants s'il y en a, calcul"
+ },
+ {
+  "key": "taxe-fonciere",
+  "category": "fiscalite",
+  "title": "Taxe foncière : comment elle est calculée et comment la contester",
+  "query": "calcul taxe foncière",
+  "points": "valeur locative cadastrale, taux communaux, revalorisation annuelle, exonérations, réclamation"
+ },
+ {
+  "key": "lmnp",
+  "category": "fiscalite",
+  "title": "LMNP : le régime du loueur meublé non professionnel expliqué simplement",
+  "query": "lmnp fonctionnement",
+  "points": "micro-BIC vs réel, amortissements, réintégration des amortissements dans la plus-value, seuils"
+ },
+ {
+  "key": "micro-foncier-reel",
+  "category": "fiscalite",
+  "title": "Location nue : micro-foncier ou régime réel, lequel choisir ?",
+  "query": "micro foncier ou réel",
+  "points": "plafond, abattement, charges déductibles, déficit foncier, cas où le réel gagne"
+ },
+ {
+  "key": "deficit-foncier",
+  "category": "fiscalite",
+  "title": "Déficit foncier : réduire ses impôts grâce aux travaux d'un logement loué",
+  "query": "déficit foncier",
+  "points": "imputation sur le revenu global, plafond, travaux éligibles, obligation de location"
+ },
+ {
+  "key": "ifi",
+  "category": "fiscalite",
+  "title": "IFI : qui paie l'impôt sur la fortune immobilière et comment le calculer",
+  "query": "calcul ifi",
+  "points": "seuil, barème, abattement résidence principale, dettes déductibles"
+ },
+ {
+  "key": "donation-bien-immobilier",
+  "category": "fiscalite",
+  "title": "Donner un bien immobilier à ses enfants : droits, abattements et démembrement",
+  "query": "donation maison enfant",
+  "points": "abattement par parent, barème, donation de la nue-propriété, frais"
+ },
+ {
+  "key": "sci-ir-is",
+  "category": "fiscalite",
+  "title": "SCI à l'IR ou à l'IS : quelle fiscalité pour un bien en SCI ?",
+  "query": "sci ir ou is",
+  "points": "imposition des loyers, amortissement, plus-value à la revente, transmission"
+ },
+ {
+  "key": "taxe-logements-vacants",
+  "category": "fiscalite",
+  "title": "Taxe sur les logements vacants et taxe d'habitation des résidences secondaires",
+  "query": "taxe logement vacant",
+  "points": "communes concernées, taux, majoration, exonérations"
+ },
+ {
+  "key": "capacite-emprunt",
+  "category": "credit",
+  "title": "Capacité d'emprunt : combien pouvez-vous emprunter avec votre salaire ?",
+  "query": "capacité d'emprunt",
+  "points": "taux d'endettement 35 %, durée, reste à vivre, apport, exemples selon revenus"
+ },
+ {
+  "key": "taux-endettement-hcsf",
+  "category": "credit",
+  "title": "Taux d'endettement à 35 % : la règle du HCSF et ses exceptions",
+  "query": "taux d'endettement",
+  "points": "calcul, assurance incluse, durée maximale, part de dérogations des banques"
+ },
+ {
+  "key": "ptz",
+  "category": "credit",
+  "title": "Prêt à taux zéro : conditions, zones et montants",
+  "query": "ptz conditions",
+  "points": "plafonds de revenus, zones, logements éligibles, quotité, différé"
+ },
+ {
+  "key": "assurance-emprunteur",
+  "category": "credit",
+  "title": "Assurance emprunteur : changer de contrat pour économiser des milliers d'euros",
+  "query": "changer assurance emprunteur",
+  "points": "loi Lemoine, équivalence des garanties, questionnaire de santé, exemple d'économie"
+ },
+ {
+  "key": "apport-personnel",
+  "category": "credit",
+  "title": "Apport personnel : faut-il 10 % pour acheter ?",
+  "query": "apport immobilier",
+  "points": "attentes des banques, frais de notaire, prêt sans apport, épargne"
+ },
+ {
+  "key": "pret-relais",
+  "category": "credit",
+  "title": "Prêt relais : comment acheter avant d'avoir vendu",
+  "query": "prêt relais fonctionnement",
+  "points": "quotité de la valeur estimée, durée, coût, risques, alternative"
+ },
+ {
+  "key": "renegocier-credit",
+  "category": "credit",
+  "title": "Renégocier ou faire racheter son crédit immobilier : quand est-ce rentable ?",
+  "query": "renégociation crédit immobilier",
+  "points": "écart de taux, capital restant, indemnités de remboursement anticipé, frais de garantie"
+ },
+ {
+  "key": "garantie-caution-hypotheque",
+  "category": "credit",
+  "title": "Caution ou hypothèque : quelle garantie pour son crédit immobilier ?",
+  "query": "caution ou hypothèque",
+  "points": "coût, restitution, conditions, cas de défaut"
+ },
+ {
+  "key": "calendrier-interdiction-location",
+  "category": "dpe-renovation",
+  "title": "Logements G, F, E : le calendrier des interdictions de louer",
+  "query": "interdiction location dpe",
+  "points": "dates par classe, logements concernés, bail en cours, gel des loyers, recours du locataire"
+ },
+ {
+  "key": "audit-energetique-vente",
+  "category": "dpe-renovation",
+  "title": "Audit énergétique obligatoire à la vente : quand et combien ça coûte",
+  "query": "audit énergétique vente",
+  "points": "logements concernés par classe, contenu, prix, durée de validité, différence avec le DPE"
+ },
+ {
+  "key": "maprimerenov",
+  "category": "dpe-renovation",
+  "title": "MaPrimeRénov' : les aides à la rénovation énergétique en vigueur",
+  "query": "maprimerenov",
+  "points": "rénovation d'ampleur vs par geste, plafonds de revenus, montants, accompagnateur, cumul"
+ },
+ {
+  "key": "contester-dpe",
+  "category": "dpe-renovation",
+  "title": "DPE erroné : comment le faire refaire ou le contester",
+  "query": "contester dpe",
+  "points": "erreurs fréquentes, responsabilité du diagnostiqueur, nouveau DPE, recours"
+ },
+ {
+  "key": "vendre-passoire-thermique",
+  "category": "dpe-renovation",
+  "title": "Vendre une passoire thermique : décote, obligations et stratégies",
+  "query": "vendre passoire thermique",
+  "points": "décote mesurée, audit obligatoire, vendre en l'état ou rénover, négociation"
+ },
+ {
+  "key": "eco-ptz",
+  "category": "dpe-renovation",
+  "title": "Éco-prêt à taux zéro : financer ses travaux de rénovation sans intérêts",
+  "query": "eco ptz",
+  "points": "montants, travaux éligibles, durée, cumul avec MaPrimeRénov'"
+ },
+ {
+  "key": "dpe-copropriete",
+  "category": "dpe-renovation",
+  "title": "DPE collectif et plan pluriannuel de travaux en copropriété",
+  "query": "dpe collectif copropriété",
+  "points": "calendrier par taille, coût, PPT, fonds travaux, impact pour un vendeur"
+ },
+ {
+  "key": "estimer-son-bien",
+  "category": "vendre",
+  "title": "Comment estimer son bien immobilier soi-même, étape par étape",
+  "query": "estimer son bien immobilier",
+  "points": "ventes DVF, prix médian vs prix du bien, critères qui font varier le prix, marge de négociation"
+ },
+ {
+  "key": "diagnostics-vente",
+  "category": "vendre",
+  "title": "Diagnostics immobiliers obligatoires pour vendre : la liste complète",
+  "query": "diagnostics obligatoires vente",
+  "points": "liste selon l'âge et la zone, durée de validité, prix, sanctions"
+ },
+ {
+  "key": "mandat-exclusif-simple",
+  "category": "vendre",
+  "title": "Mandat exclusif ou mandat simple : lequel choisir pour vendre ?",
+  "query": "mandat exclusif ou simple",
+  "points": "différences, durée, résiliation, honoraires, efficacité"
+ },
+ {
+  "key": "delai-vente",
+  "category": "vendre",
+  "title": "Combien de temps faut-il pour vendre un bien immobilier ?",
+  "query": "délai de vente maison",
+  "points": "étapes du compromis à l'acte, délais légaux, durée moyenne de commercialisation, accélérer"
+ },
+ {
+  "key": "compromis-promesse",
+  "category": "vendre",
+  "title": "Compromis ou promesse de vente : différences, délais et conditions suspensives",
+  "query": "compromis de vente",
+  "points": "délai de rétractation, indemnité d'immobilisation, condition de prêt, dédit"
+ },
+ {
+  "key": "frais-agence",
+  "category": "vendre",
+  "title": "Frais d'agence immobilière : combien et qui les paie ?",
+  "query": "frais d'agence immobilière",
+  "points": "barèmes, charge vendeur ou acquéreur, effet sur les frais de notaire, négociation"
+ },
+ {
+  "key": "vendre-bien-loue",
+  "category": "vendre",
+  "title": "Vendre un logement occupé par un locataire : règles et décote",
+  "query": "vendre appartement loué",
+  "points": "congé pour vente, droit de préemption, vente occupée, décote"
+ },
+ {
+  "key": "viager",
+  "category": "vendre",
+  "title": "Vendre en viager : bouquet, rente et calcul",
+  "query": "viager calcul",
+  "points": "viager occupé ou libre, valeur d'occupation, bouquet, rente, fiscalité"
+ },
+ {
+  "key": "negociation-prix-vendeur",
+  "category": "vendre",
+  "title": "Marge de négociation immobilière : à quoi s'attendre quand on vend",
+  "query": "marge de négociation immobilier",
+  "points": "niveau selon le marché, signaux, contre-offre, bien surévalué"
+ },
+ {
+  "key": "frais-achat-immobilier",
+  "category": "acheter",
+  "title": "Tous les frais d'un achat immobilier, au-delà du prix",
+  "query": "frais achat immobilier",
+  "points": "notaire, garantie, dossier, courtage, déménagement, travaux, taxe foncière"
+ },
+ {
+  "key": "negocier-prix-achat",
+  "category": "acheter",
+  "title": "Négocier le prix d'un logement : méthode et arguments",
+  "query": "négocier prix appartement",
+  "points": "comparer aux ventes DVF, défauts, DPE, délai de mise en vente, offre écrite"
+ },
+ {
+  "key": "acheter-vefa",
+  "category": "acheter",
+  "title": "Acheter dans le neuf (VEFA) : étapes, frais réduits et garanties",
+  "query": "achat vefa",
+  "points": "appels de fonds, frais de notaire réduits, garanties, retards, livraison"
+ },
+ {
+  "key": "achat-indivision",
+  "category": "acheter",
+  "title": "Acheter à deux sans être mariés : indivision, SCI ou tontine",
+  "query": "acheter à deux non mariés",
+  "points": "quote-parts, convention d'indivision, séparation, décès"
+ },
+ {
+  "key": "visite-checklist",
+  "category": "acheter",
+  "title": "Visite d'un logement : la check-list pour ne rien oublier",
+  "query": "visite appartement check list",
+  "points": "structure, humidité, électricité, copropriété, DPE, voisinage, documents"
+ },
+ {
+  "key": "acheter-ou-louer",
+  "category": "acheter",
+  "title": "Acheter ou louer : le calcul pour savoir ce qui est le plus rentable",
+  "query": "acheter ou louer",
+  "points": "coût total, durée de détention, apport placé, exemple chiffré"
+ },
+ {
+  "key": "rendement-locatif",
+  "category": "location",
+  "title": "Rendement locatif : comment le calculer brut, net et net-net",
+  "query": "calcul rendement locatif",
+  "points": "formules, charges, vacance, fiscalité, exemple"
+ },
+ {
+  "key": "encadrement-loyers",
+  "category": "location",
+  "title": "Encadrement des loyers : villes concernées et calcul du loyer maximum",
+  "query": "encadrement des loyers",
+  "points": "villes, loyer de référence majoré, complément de loyer, sanctions"
+ },
+ {
+  "key": "location-courte-duree",
+  "category": "location",
+  "title": "Location meublée de tourisme : les nouvelles règles",
+  "query": "location airbnb règles",
+  "points": "enregistrement, limite de jours, fiscalité, DPE, copropriété"
+ },
+ {
+  "key": "revision-loyer-irl",
+  "category": "location",
+  "title": "Révision du loyer avec l'IRL : calcul et règles",
+  "query": "révision loyer irl",
+  "points": "clause, date, formule, dernier indice, passoires gelées"
+ },
+ {
+  "key": "depot-garantie",
+  "category": "location",
+  "title": "Dépôt de garantie : montant, restitution et retenues",
+  "query": "dépôt de garantie restitution",
+  "points": "plafonds, délai, état des lieux, pénalités de retard"
+ },
+ {
+  "key": "colocation",
+  "category": "location",
+  "title": "Investir en colocation : rendement, bail et fiscalité",
+  "query": "investir colocation",
+  "points": "bail unique ou individuel, solidarité, meublé, rendement"
+ }
+]

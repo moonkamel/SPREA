@@ -1,0 +1,65 @@
+name: Articles du jour
+
+# Writes the day's articles for sprea.app/actualites (scripts/content/articles.py)
+# and publishes them: the commit on main triggers the Vercel deployment.
+# On a push to a claude/** branch touching the generator, a test run writes
+# 2 articles to the articles-preview branch only (nothing is published).
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "Nombre d'articles"
+        default: "10"
+  push:
+    branches: ["claude/**"]
+    paths: ["scripts/content/articles.py", ".github/workflows/articles.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: articles
+  cancel-in-progress: false
+
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q anthropic==1.13.0 markdown==3.7
+      - name: Write
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          COUNT: ${{ github.event_name == 'push' && '2' || inputs.count || '10' }}
+        run: |
+          set -o pipefail
+          python scripts/content/articles.py --count "$COUNT" 2>&1 | tee run.log
+      - name: Check the files
+        run: |
+          for f in content/articles/*.json; do python -c "import json,sys; a=json.load(open(sys.argv[1])); assert a['slug'] and a['title'] and a['html'] and a['date']" "$f"; done
+      - name: Publish
+        if: github.event_name != 'push'
+        run: |
+          git add content/articles
+          git diff --cached --quiet && { echo "Aucun article"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "Articles du $(date +%d/%m/%Y)"
+          for i in 1 2 3 4; do
+            git push origin HEAD:${{ github.event.repository.default_branch }} && exit 0
+            sleep $((i * 10)); git pull -q --rebase origin ${{ github.event.repository.default_branch }}
+          done
+          exit 1
+      - name: Test run, kept on articles-preview
+        if: always() && github.event_name == 'push'
+        run: |
+          mkdir -p /tmp/out && cp content/articles/*.json run.log /tmp/out/ 2>/dev/null || true
+          cd /tmp/out && git init -q -b preview && git add -A
+          git -c user.name=github-actions -c user.email=actions@github.com commit -qm "Preview $(date +%F-%H%M)" --allow-empty
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" preview:articles-preview

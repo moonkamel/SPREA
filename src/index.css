@@ -74,3 +74,21 @@
 .cmd-map .leaflet-top.leaflet-right { top: 64px; }
 @media (min-width: 1280px) { .cmd-map .leaflet-top.leaflet-right { top: 128px; } }
 .cmd-select { height: 2.25rem; border-radius: 0.6rem; border: 1px solid rgba(201, 164, 92, 0.22); background: rgba(13, 20, 36, 0.85); padding: 0 0.6rem; font-size: 0.8rem; color: #ECEFF4; backdrop-filter: blur(8px); }
+
+/* Article body (generated HTML: h2, h3, p, ul, ol, table, blockquote, a) */
+.article-body { color: #C5CCD8; font-size: 1.0625rem; line-height: 1.75; }
+.article-body > * + * { margin-top: 1.1em; }
+.article-body h2 { margin-top: 2.2em; font-family: "Source Serif 4 Variable", Georgia, serif; font-size: 1.65rem; line-height: 1.25; color: #ECEFF4; }
+.article-body h3 { margin-top: 1.8em; font-size: 1.15rem; font-weight: 600; color: #ECEFF4; }
+.article-body a { color: #E3C98F; text-decoration: underline; text-underline-offset: 3px; }
+.article-body a:hover { color: #ECEFF4; }
+.article-body strong { color: #ECEFF4; font-weight: 600; }
+.article-body ul, .article-body ol { padding-left: 1.4em; }
+.article-body ul { list-style: disc; }
+.article-body ol { list-style: decimal; }
+.article-body li + li { margin-top: 0.4em; }
+.article-body li::marker { color: #C9A45C; }
+.article-body blockquote { border-left: 3px solid #C9A45C; background: rgba(201, 164, 92, 0.07); padding: 0.9em 1.2em; border-radius: 0 12px 12px 0; color: #ECEFF4; }
+.article-body table { width: 100%; border-collapse: collapse; font-size: 0.95rem; display: block; overflow-x: auto; }
+.article-body th, .article-body td { border-bottom: 1px solid #25324C; padding: 0.6em 0.8em; text-align: left; white-space: nowrap; }
+.article-body th { color: #97A1B3; font-weight: 500; }

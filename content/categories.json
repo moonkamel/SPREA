@@ -1,0 +1,10 @@
+[
+    { "slug": "actualite", "name": "Actualité du marché" },
+    { "slug": "prix-immobilier", "name": "Prix immobilier par ville" },
+    { "slug": "fiscalite", "name": "Fiscalité immobilière" },
+    { "slug": "credit", "name": "Crédit immobilier" },
+    { "slug": "dpe-renovation", "name": "DPE et rénovation" },
+    { "slug": "vendre", "name": "Vendre son bien" },
+    { "slug": "acheter", "name": "Acheter un bien" },
+    { "slug": "location", "name": "Louer et investir" }
+]

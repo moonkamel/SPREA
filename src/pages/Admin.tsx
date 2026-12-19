@@ -126,7 +126,7 @@ export default function AdminPage() {
                 <div className="flex flex-wrap items-end justify-between gap-3">
                     <div>
                         <h1 className="text-3xl sm:text-4xl text-ink">Admin</h1>
-                        <p className="mt-2 text-muted">Toutes les demandes d'estimation laissées sur sprea.app/estimation, les plus récentes d'abord.</p>
+                        <p className="mt-2 text-muted">Toutes les demandes d'estimation laissées sur sprea.app, les plus récentes d'abord.</p>
                     </div>
                     {leads && (
                         <div className="flex items-center gap-2 text-xs text-faint">
