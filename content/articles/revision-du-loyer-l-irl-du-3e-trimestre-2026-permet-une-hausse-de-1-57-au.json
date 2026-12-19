@@ -1,0 +1,51 @@
+{
+ "slug": "revision-du-loyer-l-irl-du-3e-trimestre-2026-permet-une-hausse-de-1-57-au",
+ "title": "Révision du loyer : l'IRL du 3e trimestre 2026 permet une hausse de 1,57 % au maximum",
+ "description": "L'indice de référence des loyers du 3e trimestre 2026 s'établit à 148,06, soit +1,57 % sur un an. Calcul de la révision, exemples et logements F et G exclus.",
+ "category_slug": "actualite",
+ "date": "2026-12-19",
+ "updated": "2026-12-19",
+ "published": "2026-12-19T22:21:29+01:00",
+ "html": "<p>Si votre bail prévoit une révision annuelle avec l'indice du troisième trimestre, la hausse maximale de votre loyer est de <strong>1,57 %</strong> cette année. L'Insee a publié le 15 octobre 2026 l'indice de référence des loyers (IRL) du troisième trimestre : il s'établit à <strong>148,06</strong>, en hausse de 1,57 % sur un an, après +1,15 % au trimestre précédent. Pour beaucoup de bailleurs et de locataires, c'est l'indice qui s'applique aux révisions de fin d'année.</p>\n<h2>L'IRL, plafond de la hausse annuelle</h2>\n<p>Dans un bail d'habitation vide ou meublé, le loyer ne peut augmenter en cours de bail que si une clause de révision le prévoit, une fois par an, à la date indiquée dans le bail. La hausse ne peut pas dépasser la variation de l'IRL sur un an, calculée avec le trimestre de référence inscrit dans le bail (à défaut, le dernier publié à la signature).</p>\n<p>Les valeurs du troisième trimestre 2026 publiées par l'Insee :</p>\n<table>\n<thead>\n<tr>\n<th>Territoire</th>\n<th>IRL 3e trimestre 2026</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>France métropolitaine</td>\n<td>148,06 (+1,57 % sur un an)</td>\n</tr>\n<tr>\n<td>Départements et régions d'outre-mer</td>\n<td>145,21</td>\n</tr>\n<tr>\n<td>Corse</td>\n<td>143,80</td>\n</tr>\n</tbody>\n</table>\n<h2>Le calcul de la révision</h2>\n<p>La formule est la suivante : <strong>nouveau loyer = loyer actuel × nouvel IRL ÷ IRL du même trimestre un an plus tôt</strong>. Avec l'indice du troisième trimestre 2026, cela revient à multiplier le loyer hors charges par 1,0157.</p>\n<p><strong>Exemples chiffrés</strong> (loyers hors charges) :</p>\n<ul>\n<li>un loyer de <strong>800 €</strong> passe au maximum à <strong>812,56 €</strong>, soit 12,56 € de plus par mois et environ 151 € sur un an ;</li>\n<li>un loyer de <strong>1 200 €</strong> passe au maximum à <strong>1 218,84 €</strong>, soit 18,84 € de plus par mois et environ 226 € sur un an.</li>\n</ul>\n<p>Les charges ne sont pas concernées : elles suivent les dépenses réelles et font l'objet d'une régularisation annuelle.</p>\n<h2>Les cas où le loyer ne peut pas augmenter</h2>\n<ul>\n<li><strong>Logement classé F ou G au DPE</strong> : depuis le 24 août 2022, aucune révision n'est possible en métropole pour ces logements, même si le bail prévoit une clause d'indexation.</li>\n<li><strong>Pas de clause de révision dans le bail</strong> : le loyer reste fixe jusqu'au renouvellement.</li>\n<li><strong>Révision oubliée</strong> : le bailleur dispose d'un an après la date prévue pour la demander ; il ne peut pas réclamer d'arriérés pour la période écoulée.</li>\n</ul>\n<h2>Ce que cela change pour un investisseur</h2>\n<p>Une hausse de 1,57 % reste inférieure à celle des taux de crédit et ne compense pas la baisse des prix observée en 2026 dans plusieurs grandes villes. Pour un bailleur qui détient une passoire thermique, le gel du loyer s'ajoute à la perspective de ne plus pouvoir relouer un logement classé F à partir de 2028 : c'est l'un des arguments qui poussent à rénover ou à vendre. Notre guide sur le <a href=\"/actualites/logements-g-f-e-le-calendrier-des-interdictions-de-louer-selon-le-dpe\">calendrier des interdictions de louer selon le DPE</a> détaille les échéances.</p>\n<p>Le prochain indice, celui du quatrième trimestre 2026, sera publié le 15 janvier 2027. Si vous envisagez de vendre un logement loué, commencez par une <a href=\"/\">estimation immobilière gratuite</a> fondée sur les ventes réelles de votre commune.</p>",
+ "faq": [
+  {
+   "q": "Quel est l'IRL du 3e trimestre 2026 ?",
+   "a": "148,06 en métropole, en hausse de 1,57 % sur un an, selon l'Insee qui l'a publié le 15 octobre 2026."
+  },
+  {
+   "q": "Comment calculer la révision de mon loyer ?",
+   "a": "Loyer actuel × nouvel IRL ÷ IRL du même trimestre de l'année précédente. Avec l'IRL du 3e trimestre 2026, un loyer de 800 € passe au maximum à 812,56 €."
+  },
+  {
+   "q": "Le propriétaire peut-il augmenter le loyer d'un logement classé F ou G ?",
+   "a": "Non. Depuis le 24 août 2022, le loyer d'un logement classé F ou G au DPE ne peut pas être révisé en métropole, même avec l'IRL."
+  },
+  {
+   "q": "Quand sera publié le prochain IRL ?",
+   "a": "Le 15 janvier 2027, pour le 4e trimestre 2026."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Insee : indice de référence des loyers, 3e trimestre 2026",
+   "url": "https://www.insee.fr/fr/statistiques/9081853"
+  },
+  {
+   "title": "Tout sur mes finances : IRL 3e trimestre 2026, jusqu'à 1,57 % de hausse pour votre loyer",
+   "url": "https://www.toutsurmesfinances.com/actualites/a/irl-3eme-trimestre-2026-jusqu-a-157-de-hausse-pour-votre-loyer"
+  },
+  {
+   "title": "Assurland : loyers, l'IRL grimpe de 1,57 % au 3e trimestre 2026",
+   "url": "https://www.assurland.com/assurance-habitation/actualites/loyers-l-irl-grimpe-de-1-57-au-3e-trimestre-2026_142631.html"
+  }
+ ],
+ "city": null,
+ "kind": "news",
+ "topic_key": "news:irl-t3-2026",
+ "keywords": [
+  "IRL 3e trimestre 2026",
+  "révision loyer 2026",
+  "indice de référence des loyers",
+  "augmentation loyer"
+ ]
+}

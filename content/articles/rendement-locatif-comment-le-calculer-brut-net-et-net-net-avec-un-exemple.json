@@ -1,0 +1,47 @@
+{
+ "slug": "rendement-locatif-comment-le-calculer-brut-net-et-net-net-avec-un-exemple",
+ "title": "Rendement locatif : comment le calculer brut, net et net-net, avec un exemple",
+ "description": "Formules du rendement locatif brut, net et net-net, charges à compter, vacance, micro-foncier : le calcul complet sur un studio à 100 000 € à Toulouse.",
+ "category_slug": "location",
+ "date": "2026-12-19",
+ "updated": "2026-12-19",
+ "published": "2026-12-19T22:21:39+01:00",
+ "html": "<p>Le rendement locatif mesure ce que rapporte un logement loué par rapport à ce qu'il a coûté. On le calcule à trois niveaux : <strong>brut</strong> (le loyer seul), <strong>net</strong> (après les charges du propriétaire) et <strong>net-net</strong> (après impôts). L'écart entre les trois est souvent plus grand qu'on ne l'imagine : un studio qui affiche 6 % brut peut rapporter moins de 2 % une fois tout compté. Voici les formules et un exemple complet.</p>\n<h2>Le rendement brut</h2>\n<p><strong>Rendement brut = loyer annuel hors charges ÷ prix d'achat × 100.</strong></p>\n<p>C'est le chiffre mis en avant dans les annonces. Il permet de comparer rapidement deux biens, mais il ignore les frais d'achat, les charges, la vacance et la fiscalité. Une variante plus juste rapporte le loyer au <strong>coût total d'acquisition</strong> : prix + frais de notaire + éventuels travaux.</p>\n<h2>Le rendement net</h2>\n<p><strong>Rendement net = (loyer annuel − charges annuelles du propriétaire) ÷ coût total d'acquisition × 100.</strong></p>\n<p>Les charges à déduire :</p>\n<ul>\n<li>la <strong>taxe foncière</strong> ;</li>\n<li>les <strong>charges de copropriété non récupérables</strong> sur le locataire (gros entretien, honoraires du syndic, fonds de travaux) ;</li>\n<li>l'<strong>assurance propriétaire non occupant</strong> et, le cas échéant, l'assurance loyers impayés ;</li>\n<li>les <strong>frais de gestion</strong> si un professionnel gère la location (souvent 6 à 8 % des loyers) ;</li>\n<li>la <strong>vacance locative</strong>, entre deux locataires ;</li>\n<li>une <strong>provision pour entretien</strong> et petits travaux.</li>\n</ul>\n<h2>Le rendement net-net</h2>\n<p><strong>Rendement net-net = (loyer − charges − impôts sur les loyers) ÷ coût total d'acquisition × 100.</strong></p>\n<p>Pour une location vide dont les loyers ne dépassent pas 15 000 € par an, le <strong>régime micro-foncier</strong> s'applique : un abattement forfaitaire de 30 % est appliqué aux loyers, et le reste est soumis à l'impôt sur le revenu (selon la tranche marginale du propriétaire) et aux prélèvements sociaux de 17,2 %. Au-delà de 15 000 €, ou sur option, le régime réel permet de déduire les charges réelles et les intérêts d'emprunt. La location meublée relève d'un autre régime, celui des bénéfices industriels et commerciaux, dont les règles évoluent régulièrement : vérifiez les règles en vigueur sur impots.gouv.fr ou auprès d'un conseiller.</p>\n<h2>Exemple chiffré : un studio à Toulouse</h2>\n<p>Exemple fictif construit à partir du prix médian d'un studio à Toulouse (100 000 € pour 24 m² entre 2023 et 2025, voir les <a href=\"/prix-m2/toulouse-31555\">prix au m² à Toulouse</a>). Le loyer de 520 € par mois hors charges est une hypothèse.</p>\n<p><strong>Données :</strong></p>\n<ul>\n<li>prix d'achat : 100 000 € ; frais de notaire (environ 8 %) : 8 000 € ; coût total : <strong>108 000 €</strong> ;</li>\n<li>loyer : 520 € × 12 = <strong>6 240 € par an</strong>.</li>\n</ul>\n<p><strong>1. Rendement brut</strong> : 6 240 ÷ 100 000 = <strong>6,24 %</strong> (5,78 % rapporté au coût total).</p>\n<p><strong>2. Charges annuelles</strong> (hypothèses) :</p>\n<table>\n<thead>\n<tr>\n<th>Poste</th>\n<th>Montant annuel</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Taxe foncière</td>\n<td>700 €</td>\n</tr>\n<tr>\n<td>Charges de copropriété non récupérables</td>\n<td>400 €</td>\n</tr>\n<tr>\n<td>Assurance propriétaire non occupant</td>\n<td>120 €</td>\n</tr>\n<tr>\n<td>Vacance locative (un mois de loyer)</td>\n<td>520 €</td>\n</tr>\n<tr>\n<td>Provision pour entretien</td>\n<td>300 €</td>\n</tr>\n<tr>\n<td><strong>Total</strong></td>\n<td><strong>2 040 €</strong></td>\n</tr>\n</tbody>\n</table>\n<p><strong>Rendement net</strong> : (6 240 − 2 040) ÷ 108 000 = <strong>3,89 %</strong>.</p>\n<p><strong>3. Impôts en micro-foncier</strong> : revenu imposable = 6 240 × 70 % = 4 368 €.</p>\n<ul>\n<li>Tranche à 30 % : impôt + prélèvements sociaux = 4 368 × 47,2 % ≈ 2 062 €, soit un rendement net-net de <strong>1,98 %</strong>.</li>\n<li>Tranche à 11 % : 4 368 × 28,2 % ≈ 1 232 €, soit un rendement net-net de <strong>2,75 %</strong>.</li>\n</ul>\n<p>Le même studio rapporte donc 6,24 % brut, 3,89 % net et entre 2 et 2,75 % après impôts selon la situation du propriétaire.</p>\n<h2>Les erreurs de calcul les plus fréquentes</h2>\n<ul>\n<li><strong>Oublier les frais d'achat</strong> : le rendement se calcule sur le coût total (prix, frais de notaire, travaux), pas sur le seul prix affiché.</li>\n<li><strong>Compter douze mois de loyer</strong> : une vacance d'un mois entre deux locataires fait perdre plus de 8 % des loyers de l'année.</li>\n<li><strong>Négliger la taxe foncière</strong> : elle peut représenter un à deux mois de loyer selon la commune.</li>\n<li><strong>Prendre le loyer de l'annonce</strong> : vérifiez les loyers réellement pratiqués dans le quartier, et le plafonnement des loyers dans les villes où il s'applique.</li>\n</ul>\n<h2>Ce que le rendement ne dit pas</h2>\n<ul>\n<li><strong>Le crédit</strong> : avec un emprunt autour de 3,8 % sur 20 ans, un rendement net-net de 2 % ne couvre pas les intérêts ; l'opération repose alors sur la plus-value future et sur l'effet de levier.</li>\n<li><strong>La valeur du bien à la revente</strong> : un logement bien placé et bien classé au DPE se revend mieux. Un logement classé F ne pourra plus être loué à partir de 2028.</li>\n<li><strong>Le temps passé</strong> : gestion, recherche de locataires, travaux.</li>\n</ul>\n<p>Avant d'acheter pour louer, comparez le prix demandé aux ventes réelles du secteur sur nos <a href=\"/prix-m2\">prix au m² par commune</a>. Si vous vendez un bien locatif pour en racheter un autre, commencez par une <a href=\"/\">estimation immobilière gratuite</a>.</p>",
+ "faq": [
+  {
+   "q": "Comment calculer le rendement locatif brut ?",
+   "a": "Loyer annuel hors charges ÷ prix d'achat × 100. Un studio acheté 100 000 € et loué 520 € par mois rapporte 6,24 % brut."
+  },
+  {
+   "q": "Qu'est-ce que le rendement net ?",
+   "a": "Le rendement après les charges du propriétaire : taxe foncière, charges de copropriété non récupérables, assurance, vacance locative, entretien, rapporté au prix d'achat frais compris."
+  },
+  {
+   "q": "Qu'est-ce que le rendement net-net ?",
+   "a": "Le rendement net après impôt sur le revenu et prélèvements sociaux sur les loyers. Il dépend du régime fiscal et de la tranche d'imposition du propriétaire."
+  },
+  {
+   "q": "Quel est un bon rendement locatif ?",
+   "a": "Il n'existe pas de seuil universel : un rendement net de 3 à 5 % est courant dans les grandes villes, mais il faut le comparer au taux du crédit et tenir compte du potentiel de valorisation du bien."
+  }
+ ],
+ "sources": [
+  {
+   "title": "PAP : revenus locatifs, qu'est-ce que le micro-foncier ?",
+   "url": "https://www.pap.fr/bailleur/impots-taxes/revenus-locatifs-qu-est-ce-que-le-micro-foncier/a23496"
+  },
+  {
+   "title": "Journal du Net : micro-foncier 2026, quel abattement pour votre impôt ?",
+   "url": "https://www.journaldunet.com/patrimoine/guide-des-finances-personnelles/1201963-micro-foncier-2026-quel-abattement-pour-votre-impot/"
+  }
+ ],
+ "city": null,
+ "kind": "guide",
+ "topic_key": "guide:rendement-locatif",
+ "keywords": [
+  "calcul rendement locatif",
+  "rendement locatif net",
+  "rentabilité locative",
+  "rendement net-net"
+ ]
+}
