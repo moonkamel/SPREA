@@ -1,0 +1,66 @@
+HTTP/2 200 
+accept-ranges: bytes
+access-control-allow-origin: *
+age: 0
+cache-control: public, max-age=0, must-revalidate
+content-disposition: inline; filename="lille-59350"
+content-type: text/html; charset=utf-8
+date: Sat, 19 Dec 2026 13:39:58 GMT
+etag: "ae6323bad61987a00e3db6a49364c25c"
+last-modified: Sat, 19 Dec 2026 13:39:58 GMT
+permissions-policy: camera=(), microphone=(), geolocation=(self)
+referrer-policy: strict-origin-when-cross-origin
+server: Vercel
+strict-transport-security: max-age=63072000
+x-content-type-options: nosniff
+x-frame-options: DENY
+x-vercel-cache: MISS
+x-vercel-id: yul1::4d2bf-1797687598479-d2ff85cc6a0c
+content-length: 6573
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0A0F1A" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Prix m² Lille 2026 : prix immobilier et estimation gratuite | SPREA</title>
+    <meta name="description" content="Prix au m² à Lille (59) : appartements 3 718 €, maisons 2 803 € le m², d'après 6 408 ventes réelles (DVF 2024-2025). Évolution, prix par nombre de pièces et estimation gratuite." />
+    <link rel="canonical" href="https://sprea.app/prix-m2/lille-59350" />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:site_name" content="SPREA" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content="Prix m² Lille 2026 : prix immobilier et estimation gratuite | SPREA" />
+    <meta property="og:description" content="Prix au m² à Lille (59) : appartements 3 718 €, maisons 2 803 € le m², d'après 6 408 ventes réelles (DVF 2024-2025). Évolution, prix par nombre de pièces et estimation gratuite." />
+    <meta property="og:url" content="https://sprea.app/prix-m2/lille-59350" />
+    <meta property="og:image" content="https://sprea.app/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SPREA","item":"https://sprea.app/"},{"@type":"ListItem","position":2,"name":"Prix m² par commune","item":"https://sprea.app/prix-m2"},{"@type":"ListItem","position":3,"name":"Lille","item":"https://sprea.app/prix-m2/lille-59350"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quel est le prix du m² à Lille ?","acceptedAnswer":{"@type":"Answer","text":"D'après 6 408 ventes réelles (2024-2025), le prix médian au m² à Lille est de appartements 3 718 €, maisons 2 803 €."}},{"@type":"Question","name":"Combien coûte un appartement à Lille ?","acceptedAnswer":{"@type":"Answer","text":"Un appartement type de 48 m² s'y vend autour de 164 000 €."}},{"@type":"Question","name":"Combien coûte une maison à Lille ?","acceptedAnswer":{"@type":"Answer","text":"Une maison type de 85 m² s'y vend autour de 230 000 €."}},{"@type":"Question","name":"Comment estimer mon bien à Lille ?","acceptedAnswer":{"@type":"Answer","text":"L'estimation gratuite de SPREA part des ventes comparables autour de votre adresse et tient compte de l'étiquette énergie, de l'état, de l'étage et des atouts du bien."}}]}</script>
+    <script type="module" crossorigin src="/assets/index-BbonJS3i.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BuxjtTqT.css">
+  </head>
+  <body>
+    <div id="root"><div style="max-width:60rem;margin:0 auto;padding:3rem 1.25rem;color:#E8E6E1;font-family:system-ui,sans-serif;line-height:1.6"><nav><a href="/">Estimation immobilière gratuite</a> · <a href="/prix-m2">Prix m² par commune</a> · <a href="/actualites">Actualité immobilière</a> · <a href="/observatoire">Observatoire de la valeur verte</a></nav>
+<p><a href="/prix-m2">Prix m² par commune</a> › Nord (59)</p>
+<h1>Prix m² à Lille</h1>
+<p>Prix médian au m² des ventes réellement enregistrées à Lille (2024-2025), d'après la base DVF de la DGFiP : 6 408 ventes de maisons et d'appartements.</p>
+<p><strong>Appartements</strong> : 3 718 € le m² en prix médian, la moitié des ventes entre 2 986 € et 4 500 € le m², sur 4 684 ventes. Bien type : 48 m² vendu 164 000 €. Entre 2023 et 2025, le prix médian au m² est passé de 3 904 € à 3 742 € (-4,1 %).</p><p><strong>Maisons</strong> : 2 803 € le m² en prix médian, la moitié des ventes entre 2 167 € et 3 490 € le m², sur 1 724 ventes. Bien type : 85 m² vendu 230 000 €. Entre 2023 et 2025, le prix médian au m² est passé de 2 853 € à 2 781 € (-2,5 %).</p>
+<h2>Prix d'un appartement selon le nombre de pièces</h2><ul><li>1 pièce : 106 000 € (25 m², 4 350 €/m²)</li><li>2 pièces : 159 000 € (44 m², 3 733 €/m²)</li><li>3 pièces : 223 000 € (67 m², 3 348 €/m²)</li><li>4 pièces : 265 000 € (85 m², 3 063 €/m²)</li><li>5 pièces et plus : 358 000 € (110 m², 3 305 €/m²)</li></ul>
+<h2>Prix d'une maison selon le nombre de pièces</h2><ul><li>1 pièce : 107 000 € (36 m², 3 180 €/m²)</li><li>2 pièces : 120 000 € (47 m², 2 579 €/m²)</li><li>3 pièces : 180 000 € (68 m², 2 774 €/m²)</li><li>4 pièces : 230 000 € (80 m², 2 875 €/m²)</li><li>5 pièces et plus : 280 000 € (104 m², 2 802 €/m²)</li></ul>
+<h2>Estimation immobilière à Lille : un exemple chiffré</h2><p>À Lille, un appartement de 48 m² classé D se vend autour de 178 000 € : 48 m² au prix médian de 3 718 € le m². Classé F, le même bien vaudrait environ 162 000 € (-9,2 %) ; classé B, environ 200 000 € (+12,2 %), d'après l'écart de prix mesuré dans le département.</p>
+<p><a href="/?commune=Lille&amp;insee=59350">Estimer gratuitement mon bien à Lille</a></p>
+
+
+<h2>Prix m² autour de Lille</h2><ul><li><a href="/prix-m2/lambersart-59328">Prix m² Lambersart</a></li><li><a href="/prix-m2/la-madeleine-59368">Prix m² La Madeleine</a></li><li><a href="/prix-m2/loos-59360">Prix m² Loos</a></li><li><a href="/prix-m2/saint-andre-lez-lille-59527">Prix m² Saint-André-lez-Lille</a></li><li><a href="/prix-m2/sequedin-59566">Prix m² Sequedin</a></li><li><a href="/prix-m2/faches-thumesnil-59220">Prix m² Faches-Thumesnil</a></li></ul>
+<h2>Questions fréquentes</h2>
+<h3>Quel est le prix du m² à Lille ?</h3><p>D'après 6 408 ventes réelles (2024-2025), le prix médian au m² à Lille est de appartements 3 718 €, maisons 2 803 €.</p>
+<h3>Combien coûte un appartement à Lille ?</h3><p>Un appartement type de 48 m² s'y vend autour de 164 000 €.</p>
+<h3>Combien coûte une maison à Lille ?</h3><p>Une maison type de 85 m² s'y vend autour de 230 000 €.</p>
+<h3>Comment estimer mon bien à Lille ?</h3><p>L'estimation gratuite de SPREA part des ventes comparables autour de votre adresse et tient compte de l'étiquette énergie, de l'état, de l'étage et des atouts du bien.</p></div></div>
+  </body>
+</html>

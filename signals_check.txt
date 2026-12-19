@@ -1,0 +1,27 @@
+INFO:httpx:HTTP Request: GET https://data.ademe.fr/data-fair/api/v1/datasets/meg-83tjwtg8dyz4vv7h1dqe/lines?bbox=3.04%2C50.625%2C3.075%2C50.645&size=4000&select=numero_dpe%2Cdate_etablissement_dpe%2Cetiquette_dpe%2Ctype_batiment%2Csurface_habitable_logement%2Cadresse_ban%2Cidentifiant_ban%2Ccode_insee_ban%2C_geopoint%2Cperiode_construction%2Ccomplement_adresse_logement%2Cnumero_etage_appartement&sort=-date_etablissement_dpe&qs=etiquette_dpe%3A%28A+OR+B+OR+C+OR+D+OR+E+OR+F+OR+G%29+AND+date_etablissement_dpe%3A%5B2024-10-30+TO+%2A%5D "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://files.data.gouv.fr/geo-dvf/latest/csv/2024/communes/59/59350.csv "HTTP/1.1 302 Moved Temporarily"
+INFO:httpx:HTTP Request: GET https://files.data.gouv.fr/geo-dvf/latest/csv/2025/communes/59/59350.csv "HTTP/1.1 302 Moved Temporarily"
+INFO:httpx:HTTP Request: GET https://files.data.gouv.fr/geo-dvf/latest/csv/2020/communes/59/59350.csv "HTTP/1.1 302 Moved Temporarily"
+INFO:httpx:HTTP Request: GET https://files.data.gouv.fr/geo-dvf/latest/csv/2026/communes/59/59350.csv "HTTP/1.1 302 Moved Temporarily"
+INFO:httpx:HTTP Request: GET https://files.data.gouv.fr/geo-dvf/latest/csv/2021/communes/59/59350.csv "HTTP/1.1 302 Moved Temporarily"
+INFO:httpx:HTTP Request: GET https://files.data.gouv.fr/geo-dvf/latest/csv/2022/communes/59/59350.csv "HTTP/1.1 302 Moved Temporarily"
+INFO:httpx:HTTP Request: GET https://files.data.gouv.fr/geo-dvf/latest/csv/2023/communes/59/59350.csv "HTTP/1.1 302 Moved Temporarily"
+INFO:httpx:HTTP Request: GET https://geo-dvf.s3.sbg.io.cloud.ovh.net/latest/csv/2026/communes/59/59350.csv "HTTP/1.1 404 Not Found"
+INFO:httpx:HTTP Request: GET https://geo-dvf.s3.sbg.io.cloud.ovh.net/latest/csv/2020/communes/59/59350.csv "HTTP/1.1 404 Not Found"
+INFO:httpx:HTTP Request: GET https://geo-dvf.s3.sbg.io.cloud.ovh.net/latest/csv/2022/communes/59/59350.csv "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://geo-dvf.s3.sbg.io.cloud.ovh.net/latest/csv/2024/communes/59/59350.csv "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://geo-dvf.s3.sbg.io.cloud.ovh.net/latest/csv/2025/communes/59/59350.csv "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://geo-dvf.s3.sbg.io.cloud.ovh.net/latest/csv/2021/communes/59/59350.csv "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://geo-dvf.s3.sbg.io.cloud.ovh.net/latest/csv/2023/communes/59/59350.csv "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://data.ademe.fr/data-fair/api/v1/datasets/meg-83tjwtg8dyz4vv7h1dqe/lines?bbox=3.04%2C50.625%2C3.075%2C50.645&size=4000&select=numero_dpe%2Cdate_etablissement_dpe%2Cetiquette_dpe%2Ctype_batiment%2Csurface_habitable_logement%2Cadresse_ban%2Cidentifiant_ban%2Ccode_insee_ban%2C_geopoint%2Cperiode_construction%2Ccomplement_adresse_logement%2Cnumero_etage_appartement&sort=-date_etablissement_dpe&qs=etiquette_dpe%3A%28A+OR+B+OR+C+OR+D+OR+E+OR+F+OR+G%29+AND+date_etablissement_dpe%3A%5B2024-12-19+TO+%2A%5D "HTTP/1.1 200 OK"
+ADEME: 1822 adresses, total 11211, tronqué True, 0.9s
+  dates DPE: min ['2026-03-27'] max ['2026-12-08'] par mois: [('2026-05', 394), ('2026-06', 466), ('2026-07', 452), ('2026-08', 738), ('2026-09', 546), ('2026-10', 419), ('2026-11', 315), ('2026-12', 78)]
+  communes: [('59350', 1814), ('old59350', 8)]
+DVF 59350: 18569 ventes depuis 2021, 2.5s, avec numéro: 18525
+Signaux: 1822 adresses, forts 166, DVF depuis 2021, 0.9s
+  répartition des raisons: Counter({'dpe': 400, 'near': 399, 'rental': 288, 'building': 149, 'held': 62})
+   75 57BIS Boulevard de la Liberté 59800 Lille ['DPE de moins de 3 mois : souvent le prem', "3 DPE récents dans l'immeuble : des lots", 'Classé G : plus de nouveau bail possible', '15 ventes à moins de 150 m en 18 mois : ']
+   75 54 Rue Nicolas Leblanc 59000 Lille ['DPE de moins de 3 mois : souvent le prem', "5 DPE récents dans l'immeuble : des lots", 'Classé G : plus de nouveau bail possible', '20 ventes à moins de 150 m en 18 mois : ']
+   75 30 Rue Catel Beghin 59800 Lille ['DPE de moins de 3 mois : souvent le prem', "4 DPE récents dans l'immeuble : des lots", 'Classé G : plus de nouveau bail possible', '33 ventes à moins de 150 m en 18 mois : ']
+   75 171 Rue Pierre Mauroy 59800 Lille ['DPE de moins de 3 mois : souvent le prem', "3 DPE récents dans l'immeuble : des lots", 'Classé G : plus de nouveau bail possible', '20 ventes à moins de 150 m en 18 mois : ']
+   75 156 Rue de Solférino 59800 Lille ['DPE de moins de 3 mois : souvent le prem', "5 DPE récents dans l'immeuble : des lots", 'Classé G : plus de nouveau bail possible', '17 ventes à moins de 150 m en 18 mois : ']

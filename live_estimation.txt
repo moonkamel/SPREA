@@ -1,0 +1,11 @@
+HTTP/2 308 
+cache-control: public, max-age=0, must-revalidate
+content-type: text/plain
+date: Sat, 19 Dec 2026 13:39:58 GMT
+location: /
+refresh: 0;url=/
+server: Vercel
+strict-transport-security: max-age=63072000
+x-vercel-id: yul1::g9p9q-1797687598773-dd60ab7f9556
+
+Redirecting...
