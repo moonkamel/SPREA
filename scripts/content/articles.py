@@ -40,6 +40,7 @@ import sys
 import unicodedata
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[2]
 ARTICLES = ROOT / "content" / "articles"
@@ -258,6 +259,34 @@ def allowed_internal_factory(known_articles: set) -> Callable[[str], bool]:
     return ok
 
 
+PARIS = ZoneInfo("Europe/Paris")
+# Order of the day's 10 articles, one every hour or two
+SLOTS = ["news", "city", "guide", "news", "department", "city", "guide", "news", "city", "guide"]
+
+
+def published_at(day: dt.date) -> str:
+    now = dt.datetime.now(PARIS).replace(microsecond=0)
+    if now.date() != day:
+        now = dt.datetime.combine(day, dt.time(8, 0), PARIS)
+    return now.isoformat()
+
+
+def next_item(today: dt.date, kind: Optional[str] = None) -> Optional[Dict[str, Any]]:
+    """The next article to write today (None once the 10 are out)."""
+    existing = load_existing()
+    done = sum(1 for a in existing if a.get("date") == today.isoformat())
+    if done >= len(SLOTS) and not kind:
+        return None
+    kind = kind or SLOTS[done]
+    if kind == "news":
+        recent = sorted(existing, key=lambda a: a.get("published") or a.get("date", ""), reverse=True)[:30]
+        return {"kind": "news", "slot": done + 1, "titres_recents_a_ne_pas_repeter": [a["title"] for a in recent]}
+    for item in plan_with_data(len(SLOTS), today):
+        if item["kind"] == kind and (item.get("data") or item.get("topic")):
+            return dict(item, slot=done + 1)
+    return None
+
+
 def save(article: Dict[str, Any], item: Dict[str, Any], today: dt.date, existing_slugs: set, allowed_internal, city=None) -> str:
     slug = base = slugify(article["title"])
     i = 2
@@ -267,6 +296,7 @@ def save(article: Dict[str, Any], item: Dict[str, Any], today: dt.date, existing
     out = {
         "slug": slug, "title": article["title"].strip(), "description": article["description"].strip(),
         "category_slug": article["category_slug"], "date": today.isoformat(), "updated": today.isoformat(),
+        "published": published_at(today),
         "html": markdown_to_html(article["body_markdown"], allowed_internal),
         "faq": [{"q": f["q"].strip(), "a": f["a"].strip()} for f in article.get("faq", [])][:6],
         "sources": [{"title": s["title"].strip() or s["url"], "url": s["url"]} for s in article.get("sources", [])],
@@ -353,13 +383,18 @@ def main() -> int:
     sub = p.add_subparsers(dest="cmd", required=True)
     pl = sub.add_parser("plan", help="the day's plan, as JSON")
     pl.add_argument("--count", type=int, default=10)
+    pl.add_argument("--next", action="store_true", help="only the next article to write today")
+    pl.add_argument("--kind", choices=list(MIN_WORDS), help="with --next: force the kind (e.g. city when no news is worth it)")
     pu = sub.add_parser("publish", help="check the drafts and publish them")
     pu.add_argument("drafts", nargs="+", type=Path)
     pu.add_argument("--keep", action="store_true", help="keep the draft files")
     for x in (pl, pu):
         x.add_argument("--date", help="YYYY-MM-DD (default: today, Paris time)")
     a = p.parse_args()
-    today = dt.date.fromisoformat(a.date) if a.date else dt.datetime.now(dt.timezone(dt.timedelta(hours=1))).date()
+    today = dt.date.fromisoformat(a.date) if a.date else dt.datetime.now(PARIS).date()
+    if a.cmd == "plan" and a.next:
+        print(json.dumps(next_item(today, a.kind), ensure_ascii=False, indent=1))
+        return 0
     if a.cmd == "plan":
         print(json.dumps(plan_with_data(a.count, today), ensure_ascii=False, indent=1))
         return 0

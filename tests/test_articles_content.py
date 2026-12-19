@@ -118,3 +118,13 @@ def test_publish_checks_and_saves_a_draft(tmp_path, monkeypatch):
 def test_news_and_guides_need_sources():
     assert any("aucune source" in p for p in articles.validate(good_article(category_slug="actualite"), "news", None, set()))
     assert any("catégorie inconnue" in p for p in articles.validate(good_article(category_slug="x"), "city", None, set()))
+
+
+def test_next_item_follows_the_day_slots(tmp_path, monkeypatch):
+    monkeypatch.setattr(articles, "ARTICLES", tmp_path)
+    first = articles.next_item(TODAY)
+    assert first["kind"] == "news" and first["slot"] == 1
+    for i in range(10):
+        (tmp_path / f"a{i}.json").write_text(json.dumps({"slug": f"a{i}", "title": f"Titre {i}", "date": TODAY.isoformat(), "topic_key": f"news:{i}"}), "utf-8")
+    assert articles.next_item(TODAY) is None  # the day's 10 are out
+    assert articles.next_item(TODAY, "city")["kind"] == "city"
