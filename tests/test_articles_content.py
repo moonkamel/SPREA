@@ -96,3 +96,25 @@ def test_save_writes_the_published_format(tmp_path, monkeypatch):
     saved = json.loads((tmp_path / f"{slug}.json").read_text("utf-8"))
     assert saved["date"] == "2026-12-19" and saved["topic_key"] == "city:31555" and saved["html"].startswith("<p>")
     assert saved["city"]["insee"] == "31555"
+
+
+def test_publish_checks_and_saves_a_draft(tmp_path, monkeypatch):
+    out = tmp_path / "articles"
+    monkeypatch.setattr(articles, "ARTICLES", out)
+    a = good_article()
+    head = {k: v for k, v in a.items() if k != "body_markdown"}
+    head.update(kind="city", topic_key="city:31555", city={"name": "Toulouse", "insee": "31555", "slug": "toulouse-31555"})
+    draft = tmp_path / "d.md"
+    draft.write_text("---\n" + json.dumps(head, ensure_ascii=False) + "\n---\n" + a["body_markdown"], "utf-8")
+    assert articles.publish([draft], TODAY) == 0
+    assert not draft.exists()  # published drafts are removed
+    saved = json.loads(next(out.glob("*.json")).read_text("utf-8"))
+    assert saved["topic_key"] == "city:31555" and saved["city"]["slug"] == "toulouse-31555"
+    # The same topic is refused the second time
+    draft.write_text("---\n" + json.dumps(dict(head, title="Un autre titre pour Toulouse et ses prix"), ensure_ascii=False) + "\n---\n" + a["body_markdown"], "utf-8")
+    assert articles.publish([draft], TODAY) == 1 and draft.exists()
+
+
+def test_news_and_guides_need_sources():
+    assert any("aucune source" in p for p in articles.validate(good_article(category_slug="actualite"), "news", None, set()))
+    assert any("catégorie inconnue" in p for p in articles.validate(good_article(category_slug="x"), "city", None, set()))

@@ -90,5 +90,6 @@
 .article-body li::marker { color: #C9A45C; }
 .article-body blockquote { border-left: 3px solid #C9A45C; background: rgba(201, 164, 92, 0.07); padding: 0.9em 1.2em; border-radius: 0 12px 12px 0; color: #ECEFF4; }
 .article-body table { width: 100%; border-collapse: collapse; font-size: 0.95rem; display: block; overflow-x: auto; }
-.article-body th, .article-body td { border-bottom: 1px solid #25324C; padding: 0.6em 0.8em; text-align: left; white-space: nowrap; }
+.article-body th, .article-body td { border-bottom: 1px solid #25324C; padding: 0.6em 0.8em; text-align: left; vertical-align: bottom; }
+.article-body td { white-space: nowrap; }
 .article-body th { color: #97A1B3; font-weight: 500; }
