@@ -96,12 +96,15 @@ const pages = [];
 const CATEGORIES = JSON.parse(readFileSync(join(ROOT, 'content', 'categories.json'), 'utf8'));
 const catName = slugc => CATEGORIES.find(c => c.slug === slugc)?.name || 'Actualité';
 const ARTICLES_DIR = join(ROOT, 'content', 'articles');
+const KIND_ORDER = { news: 0, guide: 1, department: 2, city: 3 };
 const articles = (existsSync(ARTICLES_DIR) ? readdirSync(ARTICLES_DIR).filter(f => f.endsWith('.json')) : [])
     .map(f => JSON.parse(readFileSync(join(ARTICLES_DIR, f), 'utf8')))
     .filter(a => a.slug && a.title && a.html && a.date)
     .map(a => ({ ...a, updated: a.updated || a.date, category: catName(a.category_slug), faq: a.faq || [], sources: a.sources || [], city: a.city || null }))
-    .sort((a, b) => (b.date + b.slug).localeCompare(a.date + a.slug));
-const summary = a => ({ slug: a.slug, title: a.title, description: a.description, category: a.category, category_slug: a.category_slug, date: a.date });
+    .map(a => ({ ...a, minutes: Math.max(2, Math.round(a.html.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length / 220)) }))
+    // Newest first; within a day, the news first, then guides, departments and towns
+    .sort((a, b) => b.date.localeCompare(a.date) || (b.published || '').localeCompare(a.published || '') || (KIND_ORDER[a.kind] ?? 9) - (KIND_ORDER[b.kind] ?? 9) || a.slug.localeCompare(b.slug));
+const summary = a => ({ slug: a.slug, title: a.title, description: a.description, category: a.category, category_slug: a.category_slug, date: a.date, published: a.published, kind: a.kind, minutes: a.minutes });
 const dayFr = d => new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const articleLinks = list => ul(list.map(a => `<a href="/actualites/${a.slug}">${esc(a.title)}</a> (${dayFr(a.date)})`));
 
@@ -339,7 +342,7 @@ for (const a of articles) {
         jsonld: [
             {
                 '@context': 'https://schema.org', '@type': a.category_slug === 'actualite' ? 'NewsArticle' : 'Article',
-                headline: a.title, description: a.description, datePublished: a.date, dateModified: a.updated, inLanguage: 'fr-FR',
+                headline: a.title, description: a.description, datePublished: a.published || a.date, dateModified: a.updated, inLanguage: 'fr-FR',
                 mainEntityOfPage: `${SITE}${path}`, image: OG_IMAGE, author: ORG, publisher: ORG, articleSection: a.category,
                 ...(a.sources.length ? { citation: a.sources.map(x => x.url) } : {}),
             },
@@ -370,7 +373,7 @@ writeFileSync(join(DIST, 'actualites', 'rss.xml'), `<?xml version="1.0" encoding
 <atom:link href="${SITE}/actualites/rss.xml" rel="self" type="application/rss+xml" />
 <description>Marché, prix par ville, crédit, fiscalité, DPE : l'actualité immobilière chiffrée.</description>
 <language>fr-FR</language>
-${articles.slice(0, 50).map(a => `<item><title>${esc(a.title)}</title><link>${SITE}/actualites/${a.slug}</link><guid>${SITE}/actualites/${a.slug}</guid><pubDate>${rssDate(a.date)}</pubDate><category>${esc(a.category)}</category><description>${esc(a.description)}</description></item>`).join('\n')}
+${articles.slice(0, 50).map(a => `<item><title>${esc(a.title)}</title><link>${SITE}/actualites/${a.slug}</link><guid>${SITE}/actualites/${a.slug}</guid><pubDate>${a.published ? new Date(a.published).toUTCString() : rssDate(a.date)}</pubDate><category>${esc(a.category)}</category><description>${esc(a.description)}</description></item>`).join('\n')}
 </channel>
 </rss>
 `);
