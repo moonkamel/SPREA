@@ -99,6 +99,8 @@ export function SiteFooter({ className = '' }: { className?: string }) {
                     <Link to="/prix-m2" className="hover:text-ink">Prix m² par commune</Link>
                     <Link to="/actualites" className="hover:text-ink">Actualités immobilières</Link>
                     <Link to="/observatoire" className="hover:text-ink">Observatoire</Link>
+                    <Link to="/methodologie" className="hover:text-ink">Méthodologie</Link>
+                    <Link to="/a-propos" className="hover:text-ink">À propos</Link>
                     <Link to="/cgv" className="hover:text-ink">CGV</Link>
                     <Link to="/mentions-legales" className="hover:text-ink">Mentions légales</Link>
                     <Link to="/confidentialite" className="hover:text-ink">Confidentialité</Link>

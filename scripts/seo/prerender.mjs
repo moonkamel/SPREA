@@ -2,7 +2,8 @@
 // its own title, description, canonical URL, social preview, structured data
 // (JSON-LD) and a readable version of its content inside #root, replaced by
 // the React app once loaded. Crawlers and link previews that do not run
-// JavaScript get the real page; also writes sitemap.xml and robots.txt.
+// JavaScript get the real page; also writes the sitemaps (an index and one per
+// section) and robots.txt.
 //
 // The observatory pages (one per department) come from
 // src/data/observatoire.json, exported monthly with the green value.
@@ -76,7 +77,7 @@ const page = ({ path, title, description, body = '', jsonld = [], noindex = fals
     let html = template.replace(/<!--seo-->[\s\S]*<!--\/seo-->/, head);
     if (body) {
         html = html.replace('<div id="root"></div>',
-            `<div id="root"><div style="max-width:60rem;margin:0 auto;padding:3rem 1.25rem;color:#E8E6E1;font-family:system-ui,sans-serif;line-height:1.6">${body}</div></div>`);
+            `<div id="root"><div style="max-width:60rem;margin:0 auto;padding:3rem 1.25rem;color:#E8E6E1;font-family:system-ui,sans-serif;line-height:1.6">${body}\n${footer}</div></div>`);
     }
     const file = path === '/' ? join(DIST, 'index.html') : join(DIST, path.slice(1), 'index.html');
     mkdirSync(dirname(file), { recursive: true });
@@ -86,10 +87,13 @@ const page = ({ path, title, description, body = '', jsonld = [], noindex = fals
 
 const nav = `<nav><a href="/">Estimation immobilière gratuite</a> · <a href="/prix-m2">Prix m² par commune</a> · <a href="/actualites">Actualité immobilière</a> · <a href="/observatoire">Observatoire de la valeur verte</a></nav>`;
 const ul = items => `<ul>${items.map(i => `<li>${i}</li>`).join('')}</ul>`;
+const footer = `<footer><p><a href="/methodologie">Méthodologie</a> · <a href="/a-propos">À propos</a> · <a href="/mentions-legales">Mentions légales</a> · <a href="/confidentialite">Confidentialité</a></p></footer>`;
 
 // --- Pages ---
 
 const pages = [];
+// Last change of each page, for the sitemap (default: the observatory update)
+const lastmod = {};
 
 // --- Articles (content/articles/*.json, written by scripts/content/articles.py) ---
 
@@ -104,9 +108,20 @@ const articles = (existsSync(ARTICLES_DIR) ? readdirSync(ARTICLES_DIR).filter(f 
     .map(a => ({ ...a, minutes: Math.max(2, Math.round(a.html.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length / 220)) }))
     // Newest first; within a day, the news first, then guides, departments and towns
     .sort((a, b) => b.date.localeCompare(a.date) || (b.published || '').localeCompare(a.published || '') || (KIND_ORDER[a.kind] ?? 9) - (KIND_ORDER[b.kind] ?? 9) || a.slug.localeCompare(b.slug));
-const summary = a => ({ slug: a.slug, title: a.title, description: a.description, category: a.category, category_slug: a.category_slug, date: a.date, published: a.published, kind: a.kind, minutes: a.minutes });
+// Department of an article: the one it is about, else the one of its town
+const depOf = a => (a.topic_key?.startsWith('dep:') ? a.topic_key.slice(4)
+    : a.city?.insee ? a.city.insee.slice(0, a.city.insee.startsWith('97') ? 3 : 2) : undefined);
+const summary = a => ({ slug: a.slug, title: a.title, description: a.description, category: a.category, category_slug: a.category_slug, date: a.date, published: a.published, kind: a.kind, minutes: a.minutes, insee: a.city?.insee, dep: depOf(a) });
 const dayFr = d => new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const articleLinks = list => ul(list.map(a => `<a href="/actualites/${a.slug}">${esc(a.title)}</a> (${dayFr(a.date)})`));
+const depArticles = {};
+for (const a of articles) { const d = depOf(a); if (d) (depArticles[d] ||= []).push(a); }
+// Articles about a town first, then the others of its department
+const relatedTo = (insee, dep) => {
+    const mine = insee ? articles.filter(a => a.city?.insee === insee) : [];
+    return [...mine, ...(depArticles[dep] || []).filter(a => !mine.includes(a))].slice(0, 5);
+};
+const updatedLine = (d, what) => `<p>${what} mis à jour le ${dayFr(d)}. <a href="/methodologie">Méthodologie</a>.</p>`;
 
 // --- Home page: the estimator ---
 
@@ -164,6 +179,7 @@ pages.push(page({
 <h1>Combien le DPE pèse-t-il sur le prix d'un logement ?</h1>
 <p>Écarts de prix entre classes énergétiques, mesurés sur ${int(obs.total_sales)} ventes réelles rapprochées une à une du DPE du logement vendu (${period(obs.period)}). En France, une maison classée G se vend ${abs(nat.maisons?.premium.G)} moins cher qu'une maison classée D comparable, un appartement classé G ${abs(nat.appartements?.premium.G)} moins cher.</p>
 ${table([['Maisons', nat.maisons], ['Appartements', nat.appartements]])}
+${updatedLine(obs.updated, 'Observatoire')}
 <h2>Par département</h2>
 ${ul(deps.map(d => `<a href="/observatoire/${slug(d.name, d.code)}">Valeur verte ${esc(d.name)} (${d.code})</a> : maison G ${pct(d.maisons?.premium.G)}, appartement G ${pct(d.appartements?.premium.G)}`))}`,
 }));
@@ -196,14 +212,15 @@ ${table([['Maisons', d.maisons], ['Appartements', d.appartements]])}
 ${poor != null ? `<p>${poor} % des maisons vendues ${esc(where)} étaient classées F ou G.</p>` : ''}
 <h2>Combien vaut votre logement ${esc(where)} ?</h2>
 <p>L'estimation gratuite de SPREA part des ventes comparables autour de votre adresse et applique l'écart de prix mesuré pour votre étiquette énergie. <a href="/">Estimer mon bien gratuitement</a>.</p>
+${(depArticles[d.code] || []).length ? `<h2>Actualité immobilière : ${esc(d.name)}</h2>${articleLinks(relatedTo(null, d.code))}` : ''}
+${updatedLine(obs.updated, 'Observatoire')}
 <p>${prev ? `<a href="/observatoire/${slug(prev.name, prev.code)}">← ${esc(prev.name)}</a>` : ''} ${next ? `<a href="/observatoire/${slug(next.name, next.code)}">${esc(next.name)} →</a>` : ''}</p>`,
     }));
 }
 
 // --- Price per m2 of each commune (scripts/seo/city_prices.py) ---
 
-const cityArticles = {};
-for (const a of articles) if (a.city?.insee) (cityArticles[a.city.insee] ||= []).push(a);
+const obsDeps = new Set(deps.map(d => d.code));
 const prixIndex = JSON.parse(readFileSync(join(ROOT, 'src', 'data', 'prix_index.json'), 'utf8'));
 const euro = n => `${int(Math.round(n))} €`;
 const thisYear = new Date().getFullYear();
@@ -259,6 +276,7 @@ ${Object.keys(byDep).sort().map(d => `<h2>${esc(prixIndex.deps[d] || d)} (${d})<
             }
             const near = c.near.filter(x => data.names[x]).map(x => `<a href="/prix-m2/${data.names[x].slug}">Prix m² ${esc(data.names[x].name)}</a>`);
             const kids = (c.children || []).filter(x => data.names[x]).map(x => `<a href="/prix-m2/${data.names[x].slug}">Prix m² ${esc(data.names[x].name)}</a>`);
+            lastmod[path] = data.updated;
             pages.push(page({
                 path,
                 title: `Prix m² ${c.name} ${thisYear} : prix immobilier et estimation gratuite | SPREA`,
@@ -276,14 +294,57 @@ ${apt && Object.keys(apt.rooms).length ? `<h2>Prix d'un appartement selon le nom
 ${house && Object.keys(house.rooms).length ? `<h2>Prix d'une maison selon le nombre de pièces</h2>${rooms(house)}` : ''}
 ${example ? `<h2>Estimation immobilière à ${esc(c.name)} : un exemple chiffré</h2><p>${esc(example)}</p>` : ''}
 <p><a href="/?commune=${encodeURIComponent(c.name)}&amp;insee=${c.code}">Estimer gratuitement mon bien à ${esc(c.name)}</a></p>
-${(cityArticles[c.code] || []).length ? `<h2>Actualité immobilière à ${esc(c.name)}</h2>${articleLinks(cityArticles[c.code].slice(0, 5))}` : ''}
+${obsDeps.has(c.dep) ? `<p><a href="/observatoire/${slug(data.depName, c.dep)}">Valeur verte dans le département ${esc(data.depName)} : l'écart de prix selon le DPE</a></p>` : ''}
+${relatedTo(c.code, c.dep).length ? `<h2>Actualité immobilière à ${esc(c.name)} et dans le département</h2>${articleLinks(relatedTo(c.code, c.dep))}` : ''}
 ${kids.length ? `<h2>Prix m² par arrondissement de ${esc(c.name)}</h2>${ul(kids)}` : ''}
 ${near.length ? `<h2>${parent ? `Autres arrondissements de ${esc(parent.name)}` : `Prix m² autour de ${esc(c.name)}`}</h2>${ul(near)}` : ''}
 <h2>Questions fréquentes</h2>
-${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}`,
+${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
+${updatedLine(data.updated, 'Prix')}`,
             }));
         }
     }
+}
+
+// --- Methodology and about pages (content/pages.json, also read by the app from /pages/<name>.json) ---
+
+const LEGAL_TS = readFileSync(join(ROOT, 'src', 'legal.ts'), 'utf8');
+const legal = key => LEGAL_TS.match(new RegExp(`\\b${key}: '([^']*)'`))?.[1] || '';
+const fill = text => text.replace(/\{(\w+)\}/g, (m, k) => ({
+    sales: int(obs.total_sales), period: period(obs.period), obsUpdated: dayFr(obs.updated),
+    communes: int(prixIndex.communes.length), years: [...prixIndex.years].sort().slice(-2).join(' et '), prixUpdated: dayFr(prixIndex.updated),
+    publisher: `${legal('companyName')} (${legal('legalForm')})`, director: legal('publicationDirector'),
+    email: `<a href="mailto:${legal('email')}">${legal('email')}</a>`,
+})[k] ?? m);
+const INFO = JSON.parse(readFileSync(join(ROOT, 'content', 'pages.json'), 'utf8'));
+mkdirSync(join(DIST, 'pages'), { recursive: true });
+for (const [name, p] of Object.entries(INFO)) {
+    if (name.startsWith('_')) continue;
+    const info = {
+        ...p, intro: fill(p.intro), description: fill(p.description),
+        sections: p.sections.map(x => ({ title: x.title, ...(x.paragraphs ? { paragraphs: x.paragraphs.map(fill) } : {}), ...(x.list ? { list: x.list.map(fill) } : {}) })),
+    };
+    if (JSON.stringify(info).match(/\{\w+\}/)) throw new Error(`${name}: unfilled placeholder`);
+    writeFileSync(join(DIST, 'pages', `${name}.json`), JSON.stringify(info));
+    const about = name === 'a-propos';
+    pages.push(page({
+        path: p.path,
+        title: info.seo_title,
+        description: info.description,
+        jsonld: [
+            about ? {
+                '@context': 'https://schema.org', '@type': 'AboutPage', url: `${SITE}${p.path}`, name: info.title,
+                mainEntity: { ...ORG, email: legal('email'), address: { '@type': 'PostalAddress', addressLocality: 'Lille', addressCountry: 'FR' },
+                    founder: { '@type': 'Person', name: legal('publicationDirector') } },
+            } : { '@context': 'https://schema.org', '@type': 'WebPage', url: `${SITE}${p.path}`, name: info.title, publisher: ORG, dateModified: obs.updated },
+            BREADCRUMB([['SPREA', '/'], [info.title, p.path]]),
+        ],
+        body: `${nav}
+<h1>${esc(info.title)}</h1>
+<p>${esc(info.intro)}</p>
+${info.sections.map(x => `<h2>${esc(x.title)}</h2>${(x.paragraphs || []).map(t => `<p>${t}</p>`).join('')}${x.list ? ul(x.list) : ''}`).join('\n')}`,
+    }));
+    lastmod[p.path] = [obs.updated, prixIndex.updated].sort().pop();
 }
 
 // Legal pages: metadata only, the app renders the content
@@ -297,7 +358,6 @@ const ARTICLES_OUT = join(DIST, 'articles');
 mkdirSync(ARTICLES_OUT, { recursive: true });
 const usedCategories = CATEGORIES.filter(c => articles.some(a => a.category_slug === c.slug));
 writeFileSync(join(ARTICLES_OUT, 'index.json'), JSON.stringify({ categories: usedCategories, articles: articles.map(summary) }));
-const lastmod = {};
 const listBody = (h1, list) => `${nav}
 <h1>${esc(h1)}</h1>
 <p>Marché et prix ville par ville, crédit, fiscalité, DPE : des articles appuyés sur les ventes réelles (DVF) et les sources officielles, avec des exemples chiffrés.</p>
@@ -380,11 +440,23 @@ ${articles.slice(0, 50).map(a => `<item><title>${esc(a.title)}</title><link>${SI
 
 // --- Sitemap and robots ---
 
-const priority = p => (p === '/' ? '1.0' : ['/observatoire', '/prix-m2', '/actualites'].includes(p) ? '0.9' : p.startsWith('/actualites/') ? '0.7' : p.startsWith('/observatoire/') ? '0.7' : p.startsWith('/prix-m2/') ? '0.6' : '0.3');
-writeFileSync(join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+const priority = p => (p === '/' ? '1.0' : ['/observatoire', '/prix-m2', '/actualites'].includes(p) ? '0.9' : p.startsWith('/actualites/') ? '0.7' : p.startsWith('/observatoire/') ? '0.7' : p.startsWith('/prix-m2/') ? '0.6' : ['/methodologie', '/a-propos'].includes(p) ? '0.5' : '0.3');
+// One sitemap per section, so that Search Console reports the indexing of each, gathered by a sitemap index
+const SECTIONS = { 'prix-m2': p => p.startsWith('/prix-m2/'), observatoire: p => p.startsWith('/observatoire/'), actualites: p => p.startsWith('/actualites/'), pages: () => true };
+const bySection = {};
+for (const p of pages) (bySection[Object.keys(SECTIONS).find(k => SECTIONS[k](p))] ||= []).push(p);
+const modified = p => lastmod[p] || obs.updated;
+for (const [name, list] of Object.entries(bySection)) {
+    writeFileSync(join(DIST, `sitemap-${name}.xml`), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${pages.map(p => `  <url><loc>${SITE}${p}</loc><lastmod>${lastmod[p] || obs.updated}</lastmod><priority>${priority(p)}</priority></url>`).join('\n')}
+${list.map(p => `  <url><loc>${SITE}${p}</loc><lastmod>${modified(p)}</lastmod><priority>${priority(p)}</priority></url>`).join('\n')}
 </urlset>
+`);
+}
+writeFileSync(join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${Object.entries(bySection).map(([name, list]) => `  <sitemap><loc>${SITE}/sitemap-${name}.xml</loc><lastmod>${list.map(modified).sort().pop()}</lastmod></sitemap>`).join('\n')}
+</sitemapindex>
 `);
 writeFileSync(join(DIST, 'robots.txt'), `User-agent: *
 Allow: /
@@ -394,4 +466,4 @@ Disallow: /admin
 
 Sitemap: ${SITE}/sitemap.xml
 `);
-console.log(`Prerendered ${pages.length} pages, sitemap and robots.txt`);
+console.log(`Prerendered ${pages.length} pages, sitemaps (${Object.entries(bySection).map(([k, l]) => `${k} ${l.length}`).join(', ')}) and robots.txt`);

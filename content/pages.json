@@ -1,0 +1,101 @@
+{
+    "_comment": "Static content pages, rendered by the app (src/pages/InfoPage.tsx) and prerendered (scripts/seo/prerender.mjs). {placeholders} are filled from the data files; paragraphs may contain internal <a href> links and <strong>.",
+    "methodologie": {
+        "path": "/methodologie",
+        "title": "Méthodologie : comment SPREA calcule les prix et la valeur verte",
+        "seo_title": "Méthodologie : prix au m², valeur verte et estimation | SPREA",
+        "description": "D'où viennent les chiffres de SPREA : ventes réelles DVF, prix médians par commune, appariement des ventes avec leur DPE, limites et calendrier de mise à jour.",
+        "intro": "Tous les chiffres publiés par SPREA viennent de données publiques ouvertes, traitées selon les règles décrites ici. Prix au m² mis à jour le {prixUpdated}, observatoire de la valeur verte mis à jour le {obsUpdated}.",
+        "sections": [
+            {
+                "title": "Les ventes réelles : la base DVF",
+                "paragraphs": [
+                    "Les prix viennent des « demandes de valeurs foncières » (DVF) : les ventes immobilières enregistrées par l'administration fiscale (DGFiP) à partir des actes notariés, publiées en données ouvertes et diffusées en version géolocalisée par Etalab sur data.gouv.fr. Elles couvrent toute la France sauf l'Alsace, la Moselle et Mayotte, où la publicité foncière relève d'un autre régime.",
+                    "Une vente DVF donne le prix, la date, l'adresse, le type de bien, la surface et le nombre de pièces. Elle ne dit rien de l'état du logement, de l'étage, de la vue ou des travaux : ces éléments n'entrent pas dans les prix médians."
+                ]
+            },
+            {
+                "title": "Les ventes retenues",
+                "list": [
+                    "Les ventes au sens strict : ni ventes sur plan (VEFA), ni adjudications, échanges ou expropriations.",
+                    "Les ventes d'un seul logement : une maison ou un appartement, éventuellement avec ses dépendances ; une vente qui comprend un local commercial ou industriel est écartée.",
+                    "Une surface d'au moins 9 m² ; pour un appartement, la surface Carrez quand elle est cohérente avec la surface déclarée.",
+                    "Un prix compris entre 300 € et 30 000 € le m², pour écarter les erreurs de saisie et les ventes atypiques."
+                ]
+            },
+            {
+                "title": "Le prix au m² de chaque commune",
+                "paragraphs": [
+                    "Pour chacune des {communes} communes publiées, le prix au m² est la <strong>médiane</strong> des ventes des deux dernières années complètes publiées ({years}), séparément pour les appartements et les maisons : la moitié des ventes s'est faite au-dessus, l'autre moitié en dessous. La médiane résiste mieux qu'une moyenne aux quelques ventes exceptionnelles.",
+                    "La fourchette indiquée est l'intervalle interquartile : la moitié des ventes se situe entre ces deux prix au m². Le prix par année et par nombre de pièces suit la même règle.",
+                    "Une commune n'a de page qu'à partir de 30 ventes sur les deux ans, et un chiffre (un type de bien, une année, un nombre de pièces) n'est affiché qu'à partir de 8 ventes. Paris, Lyon et Marseille ont un chiffre pour la ville entière et un par arrondissement. <a href=\"/prix-m2\">Voir les prix par commune</a>."
+                ]
+            },
+            {
+                "title": "La valeur verte : l'écart de prix selon le DPE",
+                "paragraphs": [
+                    "L'<a href=\"/observatoire\">observatoire de la valeur verte</a> mesure l'écart de prix entre classes énergétiques sur {sales} ventes ({period}) rapprochées une à une du diagnostic de performance énergétique (DPE) du logement vendu, publié par l'ADEME.",
+                    "Une vente est rapprochée d'un DPE quand ils portent sur la même adresse (identifiant de la Base Adresse Nationale, à défaut le numéro et la rue), le même type de logement, une surface à 12 % près, et que le DPE a été établi au plus trois ans avant la vente.",
+                    "L'écart est mesuré par une régression hédonique : le logarithme du prix au m² est expliqué par la classe DPE, l'époque de construction, la surface, le trimestre de la vente et l'emplacement (des carrés d'environ 1 km). L'écart publié pour une classe est donc celui d'un logement comparable par ailleurs, par rapport à un logement classé D. Chaque département a sa propre mesure, publiée à partir de 300 ventes rapprochées ; quand ses ventes sont peu nombreuses, elle est rapprochée de la mesure nationale."
+                ]
+            },
+            {
+                "title": "L'estimation d'un bien",
+                "paragraphs": [
+                    "L'<a href=\"/\">estimation gratuite</a> part des ventes réelles enregistrées autour de l'adresse, pour des biens de même type et de surface comparable, actualisées au dernier trimestre connu. Elle applique ensuite l'écart de prix mesuré pour l'étiquette énergie du bien, puis les ajustements liés à l'état, à l'étage et aux atouts (balcon, terrasse, parking), chacun affiché avec son poids.",
+                    "C'est une estimation indicative, pas une expertise : elle ne remplace pas la visite d'un professionnel, qui voit ce que les données ne disent pas."
+                ]
+            },
+            {
+                "title": "Les limites à connaître",
+                "list": [
+                    "Les DVF sont publiées avec plusieurs mois de décalage : les prix décrivent le marché des deux dernières années complètes, pas celui du mois en cours.",
+                    "Dans une petite commune, quelques dizaines de ventes donnent une médiane moins stable : la fourchette interquartile en donne la mesure.",
+                    "Une médiane communale mélange des quartiers et des biens différents : le prix d'un logement précis peut s'en écarter nettement.",
+                    "L'écart de prix lié au DPE est une moyenne mesurée sur les ventes passées ; il ne prédit pas le prix d'un bien en particulier."
+                ]
+            },
+            {
+                "title": "Le calendrier des mises à jour",
+                "paragraphs": [
+                    "Les prix au m² sont recalculés chaque mois et changent quand la DGFiP publie de nouvelles ventes, en général deux fois par an. L'observatoire de la valeur verte est recalculé chaque mois avec les nouveaux DPE de l'ADEME. La date de dernière mise à jour figure sur chaque page.",
+                    "Les <a href=\"/actualites\">articles</a> s'appuient sur ces données ou sur des sources officielles, citées en fin d'article."
+                ]
+            }
+        ]
+    },
+    "a-propos": {
+        "path": "/a-propos",
+        "title": "À propos de SPREA",
+        "seo_title": "À propos de SPREA : estimation immobilière et données ouvertes | SPREA",
+        "description": "SPREA publie gratuitement l'estimation des logements, le prix au m² de {communes} communes et l'effet du DPE sur les prix, à partir des données publiques DVF et ADEME.",
+        "intro": "SPREA est un site d'estimation immobilière gratuite en ligne. Il rend lisibles les données publiques du marché immobilier : ce que valent les logements, commune par commune, et ce que pèse leur étiquette énergie.",
+        "sections": [
+            {
+                "title": "Ce que vous trouvez sur SPREA",
+                "list": [
+                    "<a href=\"/\">L'estimation gratuite</a> d'une maison ou d'un appartement, calculée sur les ventes réelles autour de l'adresse, sans inscription.",
+                    "<a href=\"/prix-m2\">Le prix au m²</a> de {communes} communes, avec la fourchette, l'évolution et les prix par nombre de pièces.",
+                    "<a href=\"/observatoire\">L'observatoire de la valeur verte</a> : l'écart de prix entre classes DPE, mesuré sur {sales} ventes, en France et par département.",
+                    "<a href=\"/actualites\">L'actualité immobilière</a> : marché par ville, crédit, fiscalité, DPE et rénovation, avec des exemples chiffrés."
+                ]
+            },
+            {
+                "title": "Nos principes",
+                "list": [
+                    "<strong>Des données publiques</strong> : les ventes DVF de la DGFiP et les DPE de l'ADEME, réutilisés sous Licence Ouverte.",
+                    "<strong>Une méthode publiée</strong> : les règles de calcul, les seuils et les limites sont décrits dans la <a href=\"/methodologie\">méthodologie</a>.",
+                    "<strong>Pas de chiffre sans source</strong> : chaque chiffre vient de ces données ou d'une source officielle citée.",
+                    "<strong>Gratuit et sans inscription</strong> pour consulter les prix et estimer son bien."
+                ]
+            },
+            {
+                "title": "Qui édite SPREA",
+                "paragraphs": [
+                    "SPREA est édité par {publisher}, à Lille. Directeur de la publication : {director}. Les informations complètes figurent dans les <a href=\"/mentions-legales\">mentions légales</a>.",
+                    "Une question, une erreur à signaler dans un chiffre ? Écrivez à {email}."
+                ]
+            }
+        ]
+    }
+}

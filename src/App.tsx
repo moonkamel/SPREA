@@ -14,6 +14,7 @@ const CityPricePage = lazy(() => import('./pages/CityPrice'));
 const CityPriceIndexPage = lazy(() => import('./pages/CityPrice').then(m => ({ default: m.CityPriceIndexPage })));
 const ArticlesPage = lazy(() => import('./pages/Articles'));
 const ArticlePage = lazy(() => import('./pages/Articles').then(m => ({ default: m.ArticlePage })));
+const InfoPage = lazy(() => import('./pages/InfoPage'));
 // Owner page reached from the QR code of a letter already sent
 const OwnerPage = lazy(() => import('./pages/Owner'));
 // Back office (leads), not linked
@@ -35,6 +36,8 @@ export default function App() {
         '/observatoire': <ObservatoirePage />,
         '/prix-m2': <CityPriceIndexPage />,
         '/actualites': <ArticlesPage />,
+        '/methodologie': <InfoPage name="methodologie" />,
+        '/a-propos': <InfoPage name="a-propos" />,
         '/cgv': <CgvPage />,
         '/mentions-legales': <MentionsLegalesPage />,
         '/confidentialite': <ConfidentialitePage />,

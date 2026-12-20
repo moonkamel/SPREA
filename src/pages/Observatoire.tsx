@@ -6,6 +6,7 @@ import { departmentSlug, useSeo } from '../seo';
 import OBSERVATOIRE from '../data/observatoire.json';
 import { Card, DpeBadge, type DPEClass } from '../ui';
 import { NotFound, SiteFooter, SiteHeader } from './site';
+import { RelatedArticles } from './related';
 
 type Kind = 'maisons' | 'appartements';
 interface Series { sales: number; premium: Record<DPEClass, number>; mix: Record<DPEClass, number> }
@@ -252,6 +253,8 @@ function Observatoire({ data, slug }: { data: Data; slug?: string }) {
                     </Card>
                 )}
 
+                {selected && <RelatedArticles title={`Actualité immobilière : ${selected.name}`} dep={selected.code} />}
+
                 <Card className="p-5 sm:p-6 grid sm:grid-cols-[1fr_auto] gap-4 items-center">
                     <div>
                         <h2 className="text-xl text-ink">Vous êtes agent immobilier ?</h2>
@@ -273,7 +276,7 @@ function Observatoire({ data, slug }: { data: Data; slug?: string }) {
                     </p>
                     <p className="text-xs text-faint">
                         Sources : DVF (DGFiP, Etalab) et DPE des logements existants (ADEME), Licence Ouverte 2.0. Reprise libre avec la mention
-                        « Observatoire de la valeur verte SPREA ». {data?.updated && `Dernière mise à jour : ${new Date(data.updated).toLocaleDateString('fr-FR')}.`}
+                        « Observatoire de la valeur verte SPREA ». {data?.updated && `Dernière mise à jour : ${new Date(data.updated).toLocaleDateString('fr-FR')}.`} <Link to="/methodologie" className="underline hover:text-ink">Méthodologie</Link>.
                     </p>
                 </section>
             </main>

@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowRight, Building2, Home as HomeIcon, MapPin, Search, TrendingDown, TrendingUp } from 'lucide-react';
 import { SiteFooter, SiteHeader, NotFound } from './site';
+import { RelatedArticles } from './related';
 import { Link, navigate } from '../router';
-import { useSeo } from '../seo';
+import { departmentSlug, useSeo } from '../seo';
+import OBSERVATOIRE from '../data/observatoire.json';
 import { DPE_COLORS, DPE_LABELS, type DPEClass } from '../ui';
 import { GlowButton, Reveal } from '../views/home/fx';
 
@@ -170,14 +172,18 @@ export default function CityPricePage({ slug }: { slug: string }) {
                                         </div>
                                     ))}
                                 </div>
+                                {OBSERVATOIRE.departments.some(d => d.code === data.dep) && (
+                                    <p className="mt-4 text-sm"><Link to={`/observatoire/${departmentSlug(data.depName, data.dep)}`} className="text-brass-light hover:text-ink">Valeur verte dans le département {data.depName} : maisons et appartements →</Link></p>
+                                )}
                             </div>
                         </Reveal>
                     )}
+                    <RelatedArticles title={`Actualité immobilière à ${c.name} et dans le département`} insee={c.code} dep={data.dep} />
                     {c.children && c.children.length > 0 && (
                         <Links title={`Prix m² par arrondissement de ${c.name}`} codes={c.children} names={data.names} />
                     )}
                     {c.near.length > 0 && <Links title={parent ? `Autres arrondissements de ${parent.name}` : `Prix m² autour de ${c.name}`} codes={c.near} names={data.names} />}
-                    <p className="text-xs text-faint">Source : Demandes de valeurs foncières (DVF), DGFiP, ventes {period} de logements seuls (hors ventes mixtes et valeurs aberrantes). Mise à jour le {new Date(data.updated).toLocaleDateString('fr-FR')}. Les prix médians donnent un ordre de grandeur : la valeur d'un bien dépend de sa rue, de son état et de son étiquette énergie.</p>
+                    <p className="text-xs text-faint">Source : Demandes de valeurs foncières (DVF), DGFiP, ventes {period} de logements seuls (hors ventes mixtes et valeurs aberrantes). Mise à jour le {new Date(data.updated).toLocaleDateString('fr-FR')}. Les prix médians donnent un ordre de grandeur : la valeur d'un bien dépend de sa rue, de son état et de son étiquette énergie. <Link to="/methodologie" className="underline hover:text-ink">Méthodologie</Link>.</p>
                 </section>
             </main>
             <SiteFooter />
