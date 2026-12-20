@@ -1,0 +1,55 @@
+{
+ "slug": "dpe-au-1er-janvier-2027-le-coefficient-de-l-electricite-passe-a-1-7-qui-gagne",
+ "title": "DPE au 1er janvier 2027 : le coefficient de l'électricité passe à 1,7, qui gagne une classe ?",
+ "description": "Au 1er janvier 2027, le DPE compte l'électricité avec un coefficient de 1,7 au lieu de 1,9. Environ 300 000 logements quitteraient les classes F et G. Exemple chiffré.",
+ "category_slug": "actualite",
+ "date": "2026-12-19",
+ "updated": "2026-12-19",
+ "published": "2026-12-19T22:21:29+01:00",
+ "html": "<p>Dans moins de deux semaines, le diagnostic de performance énergétique (DPE) change encore de mode de calcul. Au 1er janvier 2027, le coefficient qui convertit l'électricité consommée en énergie primaire passe de 1,9 à 1,7, en vertu d'un arrêté du 19 août 2026 publié au Journal officiel le 26 août. Les logements chauffés à l'électricité vont mécaniquement afficher de meilleurs résultats, et environ 300 000 d'entre eux sortiraient des classes F et G, selon le gouvernement.</p>\n<h2>Pourquoi le DPE dépend d'un coefficient</h2>\n<p>Le DPE classe un logement selon sa consommation d'<strong>énergie primaire</strong>, c'est-à-dire l'énergie nécessaire en amont pour produire celle que le logement consomme. Pour l'électricité, on multiplie la consommation au compteur par un coefficient de conversion. Il valait 2,3 jusqu'à fin 2025, puis 1,9 depuis le 1er janvier 2026, et il passera à <strong>1,7</strong> au 1er janvier 2027. Le gaz, le fioul et le bois ne sont pas concernés.</p>\n<p>Plus le coefficient baisse, plus la consommation retenue pour un logement chauffé à l'électricité diminue, sans aucun travaux.</p>\n<h2>Exemple chiffré : un appartement chauffé à l'électricité</h2>\n<p>Exemple fictif. Un appartement tout électrique consomme 190 kWh d'énergie finale par m² et par an.</p>\n<ul>\n<li>Avec le coefficient de <strong>1,9</strong>, sa consommation en énergie primaire est de 190 × 1,9 = <strong>361 kWh/m²/an</strong> : il est classé <strong>F</strong> (de 331 à 420 kWh/m²/an).</li>\n<li>Avec le coefficient de <strong>1,7</strong>, elle tombe à 190 × 1,7 = <strong>323 kWh/m²/an</strong> : il passe en <strong>E</strong> (de 251 à 330 kWh/m²/an).</li>\n</ul>\n<p>Ce changement de lettre n'est pas anodin : un logement classé F ne pourra plus être mis en location à partir du 1er janvier 2028, alors qu'un logement classé E le pourra jusqu'en 2034. Le DPE tient aussi compte des émissions de gaz à effet de serre, mais l'électricité en émet peu : pour ces logements, c'est la consommation qui fixe la classe.</p>\n<h2>Combien de logements sont concernés</h2>\n<p>Le gouvernement estime qu'environ <strong>300 000 logements</strong> quitteraient les classes F ou G grâce à ce nouveau coefficient, essentiellement des logements chauffés à l'électricité. C'est moins que lors du premier abaissement, au 1er janvier 2026, qui avait sorti environ 850 000 logements du statut de passoire thermique selon les estimations officielles.</p>\n<h2>Ce que doivent faire les propriétaires</h2>\n<ul>\n<li><strong>Pas besoin de refaire le DPE</strong> : les diagnostics réalisés jusqu'au 31 décembre 2026 restent valables.</li>\n<li><strong>Télécharger une attestation à jour</strong> : à partir du numéro du DPE, l'observatoire DPE-Audit de l'ADEME délivre gratuitement une attestation qui applique le nouveau coefficient, sans nouvelle visite du diagnostiqueur.</li>\n<li><strong>Revoir son projet de travaux</strong> : un logement qui gagne une classe peut avoir besoin de moins de travaux pour atteindre le niveau visé, ou de travaux différents.</li>\n</ul>\n<h2>L'effet sur les prix</h2>\n<p>Un meilleur DPE se traduit par un meilleur prix de vente. Selon notre observatoire de la valeur verte, un appartement classé F se vend en moyenne environ 7,8 % moins cher qu'un appartement classé D comparable en France, et un appartement classé E environ 4 % moins cher. L'écart varie fortement selon les départements : consultez l'<a href=\"/observatoire\">observatoire de la valeur verte</a> pour le vôtre.</p>\n<p>Si vous vendez en 2027 un logement chauffé à l'électricité, vérifiez sa nouvelle classe avant la mise en vente, puis faites une <a href=\"/\">estimation immobilière gratuite</a> qui tient compte de cette étiquette.</p>",
+ "faq": [
+  {
+   "q": "Que change le DPE au 1er janvier 2027 ?",
+   "a": "Le coefficient qui convertit l'électricité consommée en énergie primaire passe de 1,9 à 1,7. Les logements chauffés à l'électricité affichent une consommation plus faible et peuvent gagner une classe sans travaux."
+  },
+  {
+   "q": "Faut-il refaire son DPE ?",
+   "a": "Non. Les DPE réalisés jusqu'au 31 décembre 2026 restent valables, et une attestation tenant compte du nouveau coefficient peut être obtenue gratuitement sur l'observatoire DPE de l'ADEME, sans nouvelle visite."
+  },
+  {
+   "q": "Combien de logements sortent du statut de passoire thermique ?",
+   "a": "Environ 300 000 logements quitteraient les classes F ou G selon les estimations du gouvernement, surtout des logements chauffés à l'électricité."
+  },
+  {
+   "q": "Un logement peut-il perdre une classe avec ce changement ?",
+   "a": "Non, la baisse du coefficient ne peut que réduire la consommation retenue pour l'électricité ; les logements chauffés au gaz ou au fioul ne gagnent rien."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Ministère de la Transition écologique : publication de l'arrêté abaissant le facteur de conversion de l'électricité à 1,7",
+   "url": "https://www.ecologie.gouv.fr/presse/dpe-audits-energetiques-publication-larrete-abaissant-facteur-conversion-lelectricite-17-1er"
+  },
+  {
+   "title": "Que Choisir : DPE, le mode de calcul va encore changer",
+   "url": "https://www.quechoisir.org/actualite-dpe-le-mode-de-calcul-va-encore-changer-n178006/"
+  },
+  {
+   "title": "Qualitel : DPE, ce qui va changer au 1er janvier 2027",
+   "url": "https://www.qualitel.org/particuliers/conseils/dpe-2027-ce-que-ca-change/"
+  },
+  {
+   "title": "MoneyVox : pourquoi 300 000 logements vont sortir du statut de passoire énergétique en 2027",
+   "url": "https://www.moneyvox.fr/immobilier/actualites/110281/dpe-pourquoi-300-000-logements-vont-sortir-du-statut-de-passoire-energetique-en-2027"
+  }
+ ],
+ "city": null,
+ "kind": "news",
+ "topic_key": "news:dpe-coefficient-1-7-janvier-2027",
+ "keywords": [
+  "DPE 2027",
+  "coefficient électricité DPE 1,7",
+  "passoire thermique 2027",
+  "nouveau DPE janvier 2027"
+ ]
+}

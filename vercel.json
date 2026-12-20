@@ -12,20 +12,67 @@
             ],
             "destination": "https://sprea.app/$1",
             "permanent": true
+        },
+        {
+            "source": "/estimation",
+            "destination": "/",
+            "permanent": true
+        },
+        {
+            "source": "/demo",
+            "destination": "/",
+            "permanent": true
+        },
+        {
+            "source": "/tarifs",
+            "destination": "/",
+            "permanent": true
+        },
+        {
+            "source": "/trouver-des-chantiers",
+            "destination": "/",
+            "permanent": true
+        },
+        {
+            "source": "/prospection",
+            "destination": "/",
+            "permanent": true
+        },
+        {
+            "source": "/command",
+            "destination": "/",
+            "permanent": true
+        },
+        {
+            "source": "/contacts",
+            "destination": "/",
+            "permanent": true
+        },
+        {
+            "source": "/alertes",
+            "destination": "/",
+            "permanent": true
+        },
+        {
+            "source": "/equipe",
+            "destination": "/",
+            "permanent": true
+        },
+        {
+            "source": "/rejoindre",
+            "destination": "/",
+            "permanent": true
+        },
+        {
+            "source": "/documents-copro",
+            "destination": "/",
+            "permanent": true
         }
     ],
     "rewrites": [
         {
             "source": "/api/(.*)",
             "destination": "api/main.py"
-        },
-        {
-            "source": "/demo",
-            "destination": "/demo/index.html"
-        },
-        {
-            "source": "/tarifs",
-            "destination": "/tarifs/index.html"
         },
         {
             "source": "/observatoire",
@@ -46,6 +93,26 @@
         {
             "source": "/observatoire/:slug",
             "destination": "/observatoire/:slug/index.html"
+        },
+        {
+            "source": "/prix-m2",
+            "destination": "/prix-m2/index.html"
+        },
+        {
+            "source": "/prix-m2/:slug",
+            "destination": "/prix-m2/:slug/index.html"
+        },
+        {
+            "source": "/actualites",
+            "destination": "/actualites/index.html"
+        },
+        {
+            "source": "/actualites/categorie/:slug",
+            "destination": "/actualites/categorie/:slug/index.html"
+        },
+        {
+            "source": "/actualites/:slug",
+            "destination": "/actualites/:slug/index.html"
         },
         {
             "source": "/(.*)",

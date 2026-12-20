@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { animate, AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, Building2, Check, ChevronDown, Home as HomeIcon, Loader2, MapPin, Phone, Search, ShieldCheck, Sparkles, TrendingDown, TrendingUp, Wand2 } from 'lucide-react';
+import { ArrowRight, Building2, Newspaper, Check, ChevronDown, Home as HomeIcon, Loader2, MapPin, Phone, Search, ShieldCheck, Sparkles, TrendingDown, TrendingUp, Wand2 } from 'lucide-react';
 import { SiteFooter, SiteHeader } from './site';
+import { Link } from '../router';
 import { useSeo } from '../seo';
 import { DPE_COLORS, DPE_LABELS, errorDetail, type DPEClass } from '../ui';
 import { GlowButton, Reveal } from '../views/home/fx';
@@ -39,9 +40,9 @@ const quarter = (q: string) => (/^\d{4}T\d$/.test(q) ? `${['1er', '2e', '3e', '4
 
 export default function EstimationPage() {
     useSeo({
-        title: 'Estimation immobilière gratuite en ligne, immédiate et sans inscription | SPREA',
+        title: 'Estimation immobilière gratuite en ligne : prix de votre maison ou appartement | SPREA',
         description: "Estimez gratuitement votre maison ou votre appartement en 30 secondes : prix calculé sur les ventes réelles autour de chez vous (DVF), ajusté de l'étiquette énergie. Sans inscription.",
-        path: '/estimation',
+        path: '/',
     });
     const [place, setPlace] = useState<Place | null>(null);
     const [form, setForm] = useState<Form>(EMPTY);
@@ -120,9 +121,9 @@ export default function EstimationPage() {
                     <div aria-hidden="true" className="absolute inset-0 opacity-[0.06] bg-[linear-gradient(rgba(255,255,255,0.6)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.6)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_at_top,black,transparent_75%)]" />
                     <div className="relative max-w-3xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-10 text-center">
                         <p className="inline-flex items-center gap-2 rounded-full border border-brass/30 bg-brass/[0.06] px-4 py-1.5 text-xs sm:text-sm text-brass-light">
-                            <span className="h-1.5 w-1.5 rounded-full bg-brass-light animate-pulse" /> Estimation immobilière gratuite · sans inscription
+                            <span className="h-1.5 w-1.5 rounded-full bg-brass-light animate-pulse" /> Réponse en 30 secondes · sans inscription
                         </p>
-                        <h1 className="mt-5 text-[2rem] sm:text-5xl leading-[1.08] text-ink">Combien vaut votre bien&nbsp;? <span className="block text-brass-light">Réponse en 30 secondes.</span></h1>
+                        <h1 className="mt-5 text-[2rem] sm:text-5xl leading-[1.08] text-ink">Estimation immobilière gratuite <span className="block text-brass-light">Combien vaut votre bien&nbsp;?</span></h1>
                         <p className="mt-4 text-[15px] sm:text-base text-ink-soft/90 max-w-xl mx-auto">
                             Un prix calculé sur les ventes réelles autour de chez vous, ajusté de l'étiquette énergie mesurée sur plus d'un million de ventes. Immédiat, gratuit, sans email à donner.
                         </p>
@@ -238,6 +239,7 @@ export default function EstimationPage() {
                 </AnimatePresence>
 
                 <SeoContent />
+                <HomeLinks />
             </main>
             <SiteFooter />
         </div>
@@ -691,6 +693,58 @@ function SeoContent() {
                         </div>
                     ))}
                 </div>
+            </div>
+        </section>
+    );
+}
+
+// --- Internal links: the busiest towns and the latest articles ---
+
+// The communes with the most sales (src/data/prix_index.json), same list in the prerendered home page
+export const TOP_CITIES: [string, string][] = [
+    ['Paris', 'paris-75056'], ['Marseille', 'marseille-13055'], ['Toulouse', 'toulouse-31555'], ['Nice', 'nice-06088'],
+    ['Lyon', 'lyon-69123'], ['Nantes', 'nantes-44109'], ['Montpellier', 'montpellier-34172'], ['Bordeaux', 'bordeaux-33063'],
+    ['Lille', 'lille-59350'], ['Rennes', 'rennes-35238'], ['Toulon', 'toulon-83137'], ['Dijon', 'dijon-21231'],
+    ['Saint-Étienne', 'saint-etienne-42218'], ['Brest', 'brest-29019'], ['Grenoble', 'grenoble-38185'], ['Reims', 'reims-51454'],
+    ['Le Havre', 'le-havre-76351'], ['Angers', 'angers-49007'], ['Nîmes', 'nimes-30189'], ['Rouen', 'rouen-76540'],
+];
+
+interface ArticleCard { slug: string; title: string; description: string; category: string; date: string }
+
+function HomeLinks() {
+    const [articles, setArticles] = useState<ArticleCard[]>([]);
+    useEffect(() => {
+        fetch('/articles/index.json').then(r => (r.ok ? r.json() : { articles: [] })).then(d => setArticles((d.articles || []).slice(0, 6))).catch(() => {});
+    }, []);
+    return (
+        <section className="max-w-5xl mx-auto px-4 sm:px-6 pb-20 space-y-14">
+            {articles.length > 0 && (
+                <div>
+                    <div className="flex items-end justify-between gap-4">
+                        <h2 className="text-2xl sm:text-3xl text-ink">L'actualité immobilière</h2>
+                        <Link to="/actualites" className="text-sm text-brass-light hover:text-ink whitespace-nowrap">Tous les articles →</Link>
+                    </div>
+                    <div className="mt-6 grid gap-4 md:grid-cols-3">
+                        {articles.map(a => (
+                            <Link key={a.slug} to={`/actualites/${a.slug}`} className="group h-full rounded-3xl border border-white/10 bg-panel/60 p-5 hover:border-brass/50 transition-colors">
+                                <span className="inline-flex items-center gap-1.5 text-xs text-brass"><Newspaper size={13} /> {a.category}</span>
+                                <h3 className="mt-2 text-base text-ink font-sans font-medium leading-snug group-hover:text-brass-light">{a.title}</h3>
+                                <p className="mt-2 text-sm text-muted line-clamp-3">{a.description}</p>
+                            </Link>
+                        ))}
+                    </div>
+                </div>
+            )}
+            <div>
+                <h2 className="text-2xl sm:text-3xl text-ink">Prix immobilier et estimation dans les grandes villes</h2>
+                <div className="mt-6 grid gap-2 grid-cols-2 sm:grid-cols-4">
+                    {TOP_CITIES.map(([name, slug]) => (
+                        <Link key={slug} to={`/prix-m2/${slug}`} className="flex items-center gap-1.5 rounded-xl border border-white/10 bg-panel/50 px-3 py-2.5 text-sm text-ink-soft hover:border-brass/50 hover:text-ink transition-colors">
+                            <MapPin size={14} className="text-brass shrink-0" /> <span className="truncate">Prix m² {name}</span>
+                        </Link>
+                    ))}
+                </div>
+                <p className="mt-4 text-sm"><Link to="/prix-m2" className="text-brass-light hover:text-ink">Toutes les communes de France →</Link></p>
             </div>
         </section>
     );

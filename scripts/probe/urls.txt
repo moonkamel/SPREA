@@ -1,3 +1,2 @@
-ban_old https://api-adresse.data.gouv.fr/search/?q=12%20rue%20de%20la%20paix%20lille&limit=2&autocomplete=1
-ban_geopf https://data.geopf.fr/geocodage/search?q=12%20rue%20de%20la%20paix%20lille&limit=2&autocomplete=1
-ban_geopf_city https://data.geopf.fr/geocodage/search?q=rue%20de%20la%20paix&limit=2&autocomplete=1&citycode=59350
+live_prix https://sprea.app/prix-m2/lille-59350
+live_estimation https://sprea.app/estimation
