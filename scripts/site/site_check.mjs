@@ -67,11 +67,7 @@ let sitemap = [];
 await step('sitemap.xml et robots.txt', async () => {
     const sm = await p.request.get(BASE + '/sitemap.xml');
     if (!sm.ok()) throw new Error('sitemap ' + sm.status());
-    let locs = [...(await sm.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].replace(/^https?:\/\/[^/]+/, ''));
-    // Sitemap index: the URLs are in one sitemap per section
-    const parts = locs.filter(u => u.endsWith('.xml'));
-    for (const part of parts) locs.push(...[...(await (await p.request.get(BASE + part)).text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].replace(/^https?:\/\/[^/]+/, '')));
-    sitemap = locs.filter(u => !u.endsWith('.xml'));
+    sitemap = [...(await sm.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].replace(/^https?:\/\/[^/]+/, ''));
     const rb = await p.request.get(BASE + '/robots.txt');
     if (!rb.ok()) throw new Error('robots ' + rb.status());
     return `${sitemap.length} URL dans le sitemap`;
