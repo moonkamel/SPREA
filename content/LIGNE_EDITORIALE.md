@@ -2,13 +2,13 @@
 
 Articles publiés sur sprea.app/actualites. Ils sont écrits à la main ou dans une session Claude Code, sans appel d'API. Ils passent ensuite par `python scripts/content/articles.py publish content/drafts/*.md`.
 
-Chaque jour, 10 articles publiés un par un, à 10 moments de la journée : chaque publication écrit l'article suivant de l'ordre du jour, que donne `python scripts/content/articles.py plan --next`. Sans actualité qui en vaille la peine, utiliser `plan --next --kind city`. L'heure de publication est enregistrée (champ `published`), et les articles du jour se classent dans cet ordre.
+Chaque jour, 5 articles publiés un par un, à 5 moments de la journée (mieux vaut 5 articles fouillés que 10 articles minces) : chaque publication écrit l'article suivant de l'ordre du jour, que donne `python scripts/content/articles.py plan --next`. Sans actualité qui en vaille la peine, utiliser `plan --next --kind city`. L'heure de publication est enregistrée (champ `published`), et les articles du jour se classent dans cet ordre.
 
-Le plan complet de la journée : `python scripts/content/articles.py plan --count 10` donne le plan du jour avec les données à utiliser :
-- 3 actualités (`kind: news`, catégorie `actualite`), avec au moins une source ;
-- 3 marchés de ville (`kind: city`, catégorie `prix-immobilier`), écrits à partir des données DVF du plan ;
+Le plan complet de la journée : `python scripts/content/articles.py plan --count 5` donne le plan du jour avec les données à utiliser :
+- 1 actualité (`kind: news`, catégorie `actualite`), avec au moins une source ;
+- 2 marchés de ville (`kind: city`, catégorie `prix-immobilier`), écrits à partir des données DVF du plan ;
 - 1 département (`kind: department`, catégorie `dpe-renovation`), écrit à partir de l'observatoire ;
-- 3 guides (`kind: guide`), sur les sujets de content/topics.json, avec au moins une source officielle.
+- 1 guide (`kind: guide`), sur les sujets de content/topics.json, avec au moins une source officielle.
 
 Le `topic_key` du plan est à reporter tel quel dans l'en-tête du brouillon. Une ville, un département ou un guide ne reçoit qu'un article. Pour une actualité, le `topic_key` vaut `news:<mot-clé>`.
 

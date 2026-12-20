@@ -3,7 +3,7 @@
 No API is called: the articles are written by hand (or in a Claude Code
 session) as drafts, then checked and published by this script.
 
-    python scripts/content/articles.py plan --count 10       # the day's plan, with the data of each article
+    python scripts/content/articles.py plan --count 5        # the day's plan, with the data of each article
     python scripts/content/articles.py publish content/drafts/*.md   # checks the drafts, writes content/articles/*.json
 
 A draft is a markdown file with a JSON header between two "---" lines:
@@ -46,8 +46,8 @@ ROOT = Path(__file__).resolve().parents[2]
 ARTICLES = ROOT / "content" / "articles"
 CATEGORIES = {c["slug"]: c["name"] for c in json.loads((ROOT / "content" / "categories.json").read_text("utf-8"))}
 DRAFTS = ROOT / "content" / "drafts"
-# Default daily mix (10 articles)
-MIX = {"news": 3, "city": 3, "department": 1, "guide": 3}
+# Default daily mix (5 articles: fewer, more thorough articles rank better than many thin ones)
+MIX = {"news": 1, "city": 2, "department": 1, "guide": 1}
 MIN_WORDS = {"news": 500, "city": 650, "department": 600, "guide": 700}
 
 log = logging.getLogger("articles")
@@ -260,8 +260,8 @@ def allowed_internal_factory(known_articles: set) -> Callable[[str], bool]:
 
 
 PARIS = ZoneInfo("Europe/Paris")
-# Order of the day's 10 articles, one every hour or two
-SLOTS = ["news", "city", "guide", "news", "department", "city", "guide", "news", "city", "guide"]
+# Order of the day's 5 articles, one every two or three hours
+SLOTS = ["news", "city", "guide", "department", "city"]
 
 
 def published_at(day: dt.date) -> str:
@@ -272,7 +272,7 @@ def published_at(day: dt.date) -> str:
 
 
 def next_item(today: dt.date, kind: Optional[str] = None) -> Optional[Dict[str, Any]]:
-    """The next article to write today (None once the 10 are out)."""
+    """The next article to write today (None once the day's slots are out)."""
     existing = load_existing()
     done = sum(1 for a in existing if a.get("date") == today.isoformat())
     if done >= len(SLOTS) and not kind:
@@ -382,7 +382,7 @@ def main() -> int:
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest="cmd", required=True)
     pl = sub.add_parser("plan", help="the day's plan, as JSON")
-    pl.add_argument("--count", type=int, default=10)
+    pl.add_argument("--count", type=int, default=len(SLOTS))
     pl.add_argument("--next", action="store_true", help="only the next article to write today")
     pl.add_argument("--kind", choices=list(MIN_WORDS), help="with --next: force the kind (e.g. city when no news is worth it)")
     pu = sub.add_parser("publish", help="check the drafts and publish them")

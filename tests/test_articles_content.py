@@ -60,10 +60,10 @@ def test_validate_rejects_a_title_already_published():
 
 
 def test_plan_mixes_kinds_and_never_repeats_a_topic():
+    kinds = [i["kind"] for i in articles.build_plan(5, TODAY, []) if not i.get("spare")]
+    assert len(kinds) == 5
+    assert kinds.count("news") == 1 and kinds.count("guide") == 1 and kinds.count("department") == 1 and kinds.count("city") == 2
     plan = articles.build_plan(10, TODAY, [])
-    kinds = [i["kind"] for i in plan if not i.get("spare")]
-    assert len(kinds) == 10
-    assert kinds.count("news") == 3 and kinds.count("guide") == 3 and kinds.count("department") == 1 and kinds.count("city") == 3
     guides = [i["topic"]["category"] for i in plan if i["kind"] == "guide"]
     assert len(set(guides)) == len(guides)  # one guide per category in a day
     done = [{"topic_key": i["topic_key"], "kind": i["kind"], "category_slug": "x", "date": "2026-12-18"} for i in plan if i.get("topic_key")]
@@ -124,7 +124,8 @@ def test_next_item_follows_the_day_slots(tmp_path, monkeypatch):
     monkeypatch.setattr(articles, "ARTICLES", tmp_path)
     first = articles.next_item(TODAY)
     assert first["kind"] == "news" and first["slot"] == 1
-    for i in range(10):
+    for i in range(len(articles.SLOTS)):
         (tmp_path / f"a{i}.json").write_text(json.dumps({"slug": f"a{i}", "title": f"Titre {i}", "date": TODAY.isoformat(), "topic_key": f"news:{i}"}), "utf-8")
-    assert articles.next_item(TODAY) is None  # the day's 10 are out
+    assert len(articles.SLOTS) == 5
+    assert articles.next_item(TODAY) is None  # the day's 5 are out
     assert articles.next_item(TODAY, "city")["kind"] == "city"
