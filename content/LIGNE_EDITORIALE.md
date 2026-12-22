@@ -6,7 +6,7 @@ Chaque jour, 5 articles publiés un par un, à 5 moments de la journée (mieux v
 
 Le plan complet de la journée : `python scripts/content/articles.py plan --count 5` donne le plan du jour avec les données à utiliser :
 - 1 actualité (`kind: news`, catégorie `actualite`), avec au moins une source ;
-- 2 marchés de ville (`kind: city`, catégorie `prix-immobilier`), écrits à partir des données DVF du plan ;
+- 2 marchés de ville (`kind: city`, catégorie `prix-immobilier`), écrits à partir des données DVF du plan. Les prix médians, les prix types, les prix par pièces et le nombre de ventes portent sur `periode_prix_medians_et_ventes` (les deux dernières années) ; seule l'évolution année par année couvre `annees_de_l_evolution` ;
 - 1 département (`kind: department`, catégorie `dpe-renovation`), écrit à partir de l'observatoire ;
 - 1 guide (`kind: guide`), sur les sujets de content/topics.json, avec au moins une source officielle.
 

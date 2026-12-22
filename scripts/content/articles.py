@@ -179,7 +179,11 @@ def city_data(row: Dict[str, Any]) -> Optional[Dict[str, Any]]:
             for x in c.get("near", []) if x in dep["names"]]
     return {
         "commune": c["name"], "code_insee": c["code"], "departement": f"{dep['depName']} ({dep['dep']})", "population": c.get("pop"),
-        "periode_ventes": f"{min(dep['years'])}-{max(dep['years'])}", "nombre_de_ventes": c["sales"],
+        # The medians, typical prices, prices by rooms and the number of sales cover the two most recent
+        # years; only the per-year figures ("years") go back to the third one
+        "periode_prix_medians_et_ventes": "-".join(str(y) for y in sorted(dep["years"])[-2:]),
+        "annees_de_l_evolution": "-".join(str(y) for y in sorted(dep["years"])),
+        "nombre_de_ventes": c["sales"],
         "appartements": c["kinds"].get("appartement"), "maisons": c["kinds"].get("maison"),
         "ecart_de_prix_selon_dpe_dans_le_departement_vs_classe_D_en_pct": dep.get("dpe"),
         "communes_voisines": near, "page_prix_m2": f"/prix-m2/{c['slug']}", "slug": c["slug"],
